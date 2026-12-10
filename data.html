@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matched-market data feed: Kalshi and Polymarket US | Rule Watch</title>
+<meta name="description" content="A daily file of every market listed on both Kalshi and Polymarket US, with prices, the cheaper side and rules checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e7e4df,#171513);--sheet:light-dark(#ffffff,#211e1b);--ink:light-dark(#141414,#ece8e2);
+  --muted:light-dark(#5f5a54,#a79f96);--rule:light-dark(#d4cfc8,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);
+  --field:light-dark(#f6f4f1,#2a2622);--ok:light-dark(#2d5b3a,#8fc79d);--hi:light-dark(#fbece8,#3a211b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+a{color:inherit}
+:is(a,button,input):focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.mark{font-weight:800;font-size:20px;letter-spacing:-.01em;text-decoration:none}
+.mark span{color:var(--brick)}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a[aria-current=page]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:6px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.04;margin:clamp(24px,4vw,44px) 0 12px;font-weight:800;letter-spacing:-.02em;text-wrap:balance;max-width:22ch}
+.lede{margin:0 0 8px;max-width:62ch;font-size:18px}
+.meta{margin:0;color:var(--muted);font-size:14px;max-width:80ch}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:3px;background:var(--brick);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+th{font-weight:500;color:var(--muted);font-size:13.5px;position:sticky;top:0;background:var(--sheet)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+footer{color:var(--muted);font-size:14px}
+footer p{margin:4px 0;max-width:80ch}
+.end{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:4px;padding:24px 26px}
+.end h2{margin:0;font-size:clamp(20px,2.6vw,28px);line-height:1.15}
+@media(max-width:700px){th,td{padding:8px 8px;font-size:14px}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);margin:26px 0 8px}
+.stats div{padding:14px 18px 6px 0}
+.stats b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1;letter-spacing:-.02em}
+.stats span{color:var(--muted);font-size:14.5px}
+h2.sec{font-size:clamp(22px,2.8vw,30px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.secsub{margin:0 0 16px;color:var(--muted);max-width:70ch}
+.cols{columns:2 360px;column-gap:40px;margin:0;padding:0;list-style:none}
+.cols li{break-inside:avoid;padding:8px 0;border-top:1px solid var(--rule);font-size:15px}
+.cols code{font-weight:700;font-family:inherit;display:block}
+.cols span{color:var(--muted)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.uses div{padding:16px 20px 16px 0}
+.uses h3{margin:0 0 4px;font-size:17px}
+.uses p{margin:0;font-size:15px;color:var(--muted)}
+td.ok{color:var(--ok);font-weight:700}
+td.bad{color:var(--brick);font-weight:700}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.uses{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="band" style="padding-bottom:0">
+  <div class="top"><a class="mark" href="index.html">Rule<span>Watch</span></a><nav><a href="index.html">Rule differences</a><a href="prices.html">Best price</a><a href="data.html" aria-current="page">Data feed</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdkem5dALY2sJn4FqrKgf5GaR_7Bx8M0o1pMX1_Jzmz-Gk-7A/viewform" rel="noopener">Join the list</a></nav></div>
+</div>
+<div class="band" style="padding-top:0">
+  <h1>Every market listed on both Kalshi and Polymarket US, in one file.</h1>
+  <p class="lede">The two platforms name, split and word the same bets differently, so matching them by hand is slow. This feed does it for you: each matched pair with live order-book prices, sizes, the cheaper side after fees, a rules check and how each side settled.</p>
+  <p class="meta">Built December 10, 2026 at 19:22 UTC. Most common categories: crypto (103), golf (54), temperature (38), elections (18), gas prices (17), Supreme Court (17).</p>
+  <div class="stats">
+    <div><b>275</b><span>matched markets</span></div>
+    <div><b>119</b><span>with prices on both</span></div>
+    <div><b>46</b><span>rules-checked</span></div>
+    <div><b>30</b><span>columns per market</span></div>
+  </div>
+</div>
+<div class="band">
+  <h2 class="sec">Free sample</h2>
+  <p class="secsub">A few rows from the latest file, with six of the 30 columns. The full feed is a CSV and a JSON file, updated daily.</p>
+  <div class="sheet tablewrap"><table><thead><tr><th>Event</th><th>Outcome</th><th class=num>Kalshi YES ask</th><th class=num>Polymarket YES ask</th><th>Cheaper for YES</th><th>Rules check</th></tr></thead><tbody><tr><td>Highest temperature in Miami on December 10?</td><td>89° to 90°</td><td class="num">7¢</td><td class="num">8¢</td><td>Kalshi by 1.0¢</td><td class="ok">Same except edge cases</td></tr><tr><td>Where will it rain on Dec 10?</td><td>New York City</td><td class="num">3¢</td><td class="num">2¢</td><td>Polymarket US by 1.1¢</td><td class="ok">Same except edge cases</td></tr><tr><td>Al Diraiyah Saudi Club vs. Al Fayha Saudi Club</td><td>Al-Fayha</td><td class="num">25¢</td><td class="num">25¢</td><td>Polymarket US by 0.2¢</td><td class="">Not checked yet</td></tr><tr><td>Lincoln Red Imps FC vs. FC Midtjylland</td><td>Midtjylland</td><td class="num">78¢</td><td class="num">79¢</td><td>Kalshi by 0.8¢</td><td class="">Not checked yet</td></tr><tr><td>BTC Price Range at 5:00PM ET on Thu, Dec 10</td><td>$46,500 to 46,749.99</td><td class="num">5¢</td><td class="num">6¢</td><td>Kalshi by 1.0¢</td><td class="">Not checked yet</td></tr><tr><td>US Gas Prices on December 11th</td><td>Above 3.4500</td><td class="num">97¢</td><td class="num">97¢</td><td>Same price</td><td class="">Not checked yet</td></tr><tr><td>Mauritius Open Winner</td><td>Calum Hill</td><td class="num">0¢</td><td class="num">2¢</td><td>Kalshi by 1.5¢</td><td class="">Not checked yet</td></tr></tbody></table></div>
+</div>
+<div class="band">
+  <h2 class="sec">Who it's for</h2>
+  <div class="uses">
+    <div><h3>Traders on both platforms</h3><p>See at a glance where each market is cheaper and whether the rules really match.</p></div>
+    <div><h3>Bot and model builders</h3><p>Skip building your own market matcher. Load one file with both platforms' ids side by side.</p></div>
+    <div><h3>Researchers and writers</h3><p>Compare how the two markets price the same event, and when they settle differently.</p></div>
+  </div>
+</div>
+<div class="band">
+  <h2 class="sec">What's in each row</h2>
+  <ul class="cols"><li><code>event</code><span>Event name (Polymarket US wording)</span></li><li><code>event_date</code><span>When the event settles (UTC)</span></li><li><code>kalshi_ticker</code><span>Kalshi market ticker</span></li><li><code>kalshi_outcome</code><span>The outcome as Kalshi names it</span></li><li><code>kalshi_url</code><span>Link to the market&#x27;s series on Kalshi</span></li><li><code>poly_slug</code><span>Polymarket US market id</span></li><li><code>poly_outcome</code><span>The outcome as Polymarket US names it</span></li><li><code>poly_url</code><span>Link to the event on Polymarket US</span></li><li><code>status</code><span>priced, or why it isn&#x27;t (closed, no orders on one side)</span></li><li><code>liquidity</code><span>ok, or thin if a side has a spread over 10 cents</span></li><li><code>kalshi_yes_bid</code><span>Best YES bid on Kalshi (dollars)</span></li><li><code>kalshi_yes_ask</code><span>Best YES ask on Kalshi (dollars)</span></li><li><code>kalshi_bid_size</code><span>Contracts at Kalshi&#x27;s best YES bid</span></li><li><code>kalshi_ask_size</code><span>Contracts at Kalshi&#x27;s best YES ask</span></li><li><code>poly_yes_bid</code><span>Best YES bid on Polymarket US (dollars)</span></li><li><code>poly_yes_ask</code><span>Best YES ask on Polymarket US (dollars)</span></li><li><code>poly_bid_size</code><span>Contracts at Polymarket US&#x27;s best YES bid</span></li><li><code>poly_ask_size</code><span>Contracts at Polymarket US&#x27;s best YES ask</span></li><li><code>cheaper_yes</code><span>Cheaper platform to buy YES after estimated fees (blank if not comparable)</span></li><li><code>yes_saving_cents</code><span>How much cheaper, in cents per contract</span></li><li><code>cheaper_no</code><span>Cheaper platform to buy NO after estimated fees (blank if not comparable)</span></li><li><code>no_saving_cents</code><span>How much cheaper, in cents per contract</span></li><li><code>rules_verdict</code><span>Rules check: LIKELY_EQUIVALENT, EQUIVALENT_EXCEPT_EDGE_CASES, RISKY or NOT_COMPARABLE</span></li><li><code>rules_high</code><span>Number of high-severity rule differences found</span></li><li><code>rules_medium</code><span>Number of medium-severity rule differences found</span></li><li><code>rules_note</code><span>Reviewer&#x27;s note on the main difference, if any</span></li><li><code>kalshi_settled</code><span>How Kalshi settled: 1 (YES), 0 (NO), void, or blank if not yet</span></li><li><code>poly_settled</code><span>How Polymarket US settled: 1, 0, 0.5, or blank if not yet</span></li><li><code>settled_same</code><span>yes, NO (settled differently), or blank</span></li><li><code>updated_utc</code><span>When these prices were taken</span></li></ul>
+</div>
+<div class="band">
+  <div class="end"><h2>Want the full feed?</h2><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdkem5dALY2sJn4FqrKgf5GaR_7Bx8M0o1pMX1_Jzmz-Gk-7A/viewform" rel="noopener">Ask for access</a></div>
+</div>
+<footer class="band">
+  <p>Rule Watch is an independent project by a quantitative finance student. Not affiliated with Kalshi or Polymarket. Not financial advice.</p>
+  <p>Prices are snapshots and fees are estimates. Rules checks can be wrong: read both platforms&#x27; rules before trading.</p>
+</footer>
+</main>
+
+</body>
+</html>

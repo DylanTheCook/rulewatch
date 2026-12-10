@@ -26,7 +26,7 @@ a{color:inherit}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .mark{font-weight:800;font-size:20px;letter-spacing:-.01em}
 .mark span{color:var(--brick)}
-.top p{margin:0;color:var(--muted);font-size:15px}
+.nav{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}.nav a{text-decoration:none;color:var(--muted)}.nav a[aria-current=page]{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--brick);text-decoration-thickness:3px;text-underline-offset:6px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,5vw,56px)}
 h1{font-size:clamp(36px,5.4vw,58px);line-height:1.02;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .lede{margin:0 0 26px;max-width:46ch;font-size:19px}
@@ -85,7 +85,7 @@ footer p{margin:4px 0;max-width:80ch}
 <body>
 <main>
 <div class="band">
-  <div class="top"><div class="mark">Rule<span>Watch</span></div><p>For traders on Kalshi and Polymarket</p></div>
+  <div class="top"><div class="mark">Rule<span>Watch</span></div><nav class="nav"><a href="index.html" aria-current="page">Rule differences</a><a href="prices.html">Best price</a><a href="data.html">Data feed</a></nav></div>
 
   <section class="hero">
     <div>
@@ -149,7 +149,7 @@ footer p{margin:4px 0;max-width:80ch}
 
 <div class="band">
   <h2 class="sec">Questions</h2>
-  <details><summary>What would early access include?</summary><p>Alerts when a market you trade has a rule difference between Kalshi and Polymarket, a weekly summary of new differences and settlements that paid out differently, and the rules checker to run on any pair yourself. What's built first depends on what people on the list ask for.</p></details>
+  <details><summary>What would early access include?</summary><p>Alerts when a market you trade has a rule difference, a price gap or a settlement that paid out differently between Kalshi and Polymarket, the <a href="prices.html">best-price finder</a>, the <a href="data.html">matched-market data feed</a>, and the rules checker to run on any pair yourself. What's built first depends on what people on the list ask for.</p></details>
   <details><summary>Will it cost money?</summary><p>It's free during early access. If a paid version comes later, you'll be told the price first and can simply not sign up.</p></details>
   <details><summary>Is this trading advice?</summary><p>No. It reads rules and reports differences. It can be wrong, so always read the rules on each platform before trading.</p></details>
   <details><summary>Is it connected to Kalshi or Polymarket?</summary><p>No. Rule Watch is an independent project and isn't affiliated with, endorsed by or sponsored by Kalshi or Polymarket. It only reads their public market data and published rules.</p></details>
