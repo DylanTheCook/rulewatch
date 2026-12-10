@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule Watch</title>
+<meta name="claude:search" content="Early-access sign-up page for Rule Watch, a tool that compares the settlement rules of the same prediction market on Kalshi and Polymarket and flags where a cross-platform hedge could lose on both sides. Shows a ruled side-by-side comparison of a real Bitcoin market, findings so far and a sign-up button. Stone grey and brick red, clean newspaper-style tables.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, exact, a little dry; written for traders who read fine print.
+   IDEA: a settlement desk's comparison sheet: two rulebooks ruled side by side, the one line that differs marked.
+   PICTURE: the real Bitcoin year-end comparison as a ruled sheet, with the differing row struck in brick.
+   COLOUR and TYPE: stone ground, white sheet, black ink, brick for the difference and the sign-up; Schibsted Grotesk.
+   LAYOUT: headline and sign-up left, the comparison sheet right; findings and steps as ruled rows; stacks under 760px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#e7e4df,#171513);--sheet:light-dark(#ffffff,#211e1b);--ink:light-dark(#141414,#ece8e2);
+  --muted:light-dark(#5f5a54,#a79f96);--rule:light-dark(#d4cfc8,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);
+  --field:light-dark(#f6f4f1,#2a2622);--ok:light-dark(#2d5b3a,#8fc79d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4.5vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+a{color:inherit}
+:is(a,button):focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.mark{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.mark span{color:var(--brick)}
+.top p{margin:0;color:var(--muted);font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,5vw,56px)}
+h1{font-size:clamp(36px,5.4vw,58px);line-height:1.02;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:0 0 26px;max-width:46ch;font-size:19px}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:3px;background:var(--brick);color:#fff;
+  font-weight:700;font-size:18px;text-decoration:none;border:0}
+.cta[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.small{font-size:14px;color:var(--muted);margin:12px 0 0}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:20px 22px 16px}
+.sheet h2{margin:0 0 2px;font-size:18px}
+.sheet .sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top;font-size:15px}
+th{font-weight:500;color:var(--muted);font-size:14px}
+td:first-child{font-weight:700;width:24%}
+td.same{color:var(--ok);white-space:nowrap;width:1%}
+tr.diff td{background:light-dark(#fbece8,#3a211b)}
+tr.diff td.same{color:var(--brick);font-weight:700}
+.verdict{margin:12px 0 0;padding-left:12px;border-left:4px solid var(--brick);font-size:15px}
+h2.sec{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.secsub{margin:0 0 18px;color:var(--muted);max-width:66ch}
+.rows{background:var(--sheet);border:1px solid var(--rule);border-radius:4px}
+.row{display:grid;grid-template-columns:minmax(140px,.9fr) minmax(0,3fr);gap:20px;padding:16px 22px;border-top:1px solid var(--rule)}
+.row:first-child{border-top:0}
+.row h3{margin:0;font-size:17px}
+.row p{margin:0;max-width:72ch}
+.row .src{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.steps li{counter-increment:s;padding:16px 18px 6px 0}
+.steps li::before{content:counter(s);display:block;font-weight:800;font-size:32px;color:var(--brick);line-height:1}
+.steps h3{margin:8px 0 4px;font-size:17px}
+.steps p{margin:0;font-size:15px;color:var(--muted)}
+.honest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.big{font-size:clamp(44px,7vw,76px);font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--brick)}
+.big+p{margin:8px 0 0;max-width:40ch}
+.honest p.note{margin:0;max-width:60ch}
+details{border-top:1px solid var(--rule);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details p{margin:8px 0 0;max-width:70ch;color:var(--muted)}
+.end{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:var(--bg);
+  border-radius:4px;padding:26px 28px}
+.end h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.end .cta{background:var(--brick)}
+footer{color:var(--muted);font-size:14px}
+footer p{margin:4px 0;max-width:80ch}
+@media(max-width:760px){
+  .hero,.honest{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:4px}
+  .steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 6px}.steps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){tr.diff td{animation:mark .9s .4s ease-out both}
+  @keyframes mark{from{background:transparent}}}
+</style>
+</head>
+<body>
+<main>
+<div class="band">
+  <div class="top"><div class="mark">Rule<span>Watch</span></div><p>For traders on Kalshi and Polymarket</p></div>
+
+  <section class="hero">
+    <div>
+      <h1>Same market. Different fine print.</h1>
+      <p class="lede">Kalshi and Polymarket often list the same bet with different settlement rules. Rule Watch reads both rulebooks, quotes the exact lines that differ, and tells you when a hedge across the two could lose on both sides.</p>
+      <a class="cta" id="cta1" href="#">Join the early-access list</a>
+      <p class="small" id="ctanote">Free during early access. No payment details asked.</p>
+    </div>
+
+    <figure class="sheet" style="margin:0">
+      <h2>Bitcoin $45,000 to $49,999.99 at year end</h2>
+      <p class="sub">The same range on both platforms, compared line by line</p>
+      <table>
+        <thead><tr><th></th><th>Kalshi</th><th>Polymarket US</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Price index</td><td>CF Benchmarks BRTI</td><td>CF Benchmarks BRTI</td><td class="same">Same</td></tr>
+          <tr><td>Moment</td><td>Midnight ET, Jan 1, 2027</td><td>Midnight ET, Jan 1, 2027</td><td class="same">Same</td></tr>
+          <tr><td>Range</td><td>45,000 to 49,999.99</td><td>45,000 to 49,999.99</td><td class="same">Same</td></tr>
+          <tr class="diff"><td>Final value</td><td>Simple average of the last 60 seconds</td><td>Trimmed mean: drops the top and bottom 20%</td><td class="same">Differs</td></tr>
+        </tbody>
+      </table>
+      <p class="verdict">If Bitcoin finishes near $50,000, a few seconds of spike can put one market in range and the other out. YES on one and NO on the other would lose on both.</p>
+    </figure>
+  </section>
+</div>
+
+<div class="band">
+  <h2 class="sec">What it has found so far</h2>
+  <p class="secsub">From comparing 46 matched markets in December 2026. Every quoted rule line was checked against the platforms' own published rules.</p>
+  <div class="rows">
+    <div class="row"><h3>Daily weather</h3><p>Kalshi settles temperature markets on The Weather Company's reading; Polymarket US uses the National Weather Service's daily climate report. On ranges only two degrees wide, a one-degree disagreement flips the result.<span class="src">Found on every temperature pair checked</span></p></div>
+    <div class="row"><h3>Crypto prices</h3><p>Identical-looking Bitcoin ranges use different ways to compute the final price: a simple average on one, a trimmed mean on the other.<span class="src">Bitcoin year-end range</span></p></div>
+    <div class="row"><h3>Supreme Court</h3><p>One platform's rules count a recess appointment as becoming a justice; the other's require Senate confirmation.<span class="src">Next Supreme Court justice, 12 candidates</span></p></div>
+    <div class="row"><h3>Fed decisions</h3><p>If an FOMC meeting is postponed rather than cancelled, one platform follows the rescheduled meeting while the other's wording can resolve "no change" anyway.<span class="src">January 2027 FOMC</span></p></div>
+  </div>
+</div>
+
+<div class="band">
+  <h2 class="sec">How it works</h2>
+  <p class="secsub">The tool runs today; early access is about turning it into alerts you don't have to run yourself.</p>
+  <ol class="steps">
+    <li><h3>Matches markets</h3><p>Finds events listed on both platforms automatically: 275 matched pairs so far, from weather to golf to elections.</p></li>
+    <li><h3>Reads both rulebooks</h3><p>Including linked rules documents, and quotes the exact lines, each checked against the source text.</p></li>
+    <li><h3>Rates each difference</h3><p>High, medium or low risk, with a concrete case where the two would settle differently.</p></li>
+    <li><h3>Shows the exposure</h3><p>Which side of a cross-platform trade loses on both legs, next to live prices after fees.</p></li>
+  </ol>
+</div>
+
+<div class="band">
+  <div class="honest">
+    <div>
+      <div class="big">0 of 231</div>
+      <p>price checks across 119 matched pairs showed a gap you could trade with real size after fees.</p>
+    </div>
+    <div>
+      <h2 class="sec">This isn't an arbitrage bot</h2>
+      <p class="note">Where both platforms have real orders, their prices agree to within fees. The gaps that do appear are almost always a rule difference in disguise, or a handful of contracts. Rule Watch is for knowing exactly what you're holding, not for promising free money.</p>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <h2 class="sec">Questions</h2>
+  <details><summary>What would early access include?</summary><p>Alerts when a market you trade has a rule difference between Kalshi and Polymarket, a weekly summary of new differences and settlements that paid out differently, and the rules checker to run on any pair yourself. What's built first depends on what people on the list ask for.</p></details>
+  <details><summary>Will it cost money?</summary><p>It's free during early access. If a paid version comes later, you'll be told the price first and can simply not sign up.</p></details>
+  <details><summary>Is this trading advice?</summary><p>No. It reads rules and reports differences. It can be wrong, so always read the rules on each platform before trading.</p></details>
+  <details><summary>Is it connected to Kalshi or Polymarket?</summary><p>No. Rule Watch is an independent project and isn't affiliated with, endorsed by or sponsored by Kalshi or Polymarket. It only reads their public market data and published rules.</p></details>
+</div>
+
+<div class="band">
+  <div class="end">
+    <h2>Want to hear when it's ready?</h2>
+    <a class="cta" id="cta2" href="#">Join the early-access list</a>
+  </div>
+</div>
+
+<footer class="band">
+  <p>Rule Watch is an independent project by a quantitative finance student. Not affiliated with Kalshi or Polymarket. Not financial advice.</p>
+  <p>Findings are from rules checks and price snapshots taken December 9 to 10, 2026.</p>
+</footer>
+</main>
+
+<script>
+{
+  // Paste the Google Form link between the quotes once the form exists.
+  const SIGNUP_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdkem5dALY2sJn4FqrKgf5GaR_7Bx8M0o1pMX1_Jzmz-Gk-7A/viewform";
+  const ctas = [document.getElementById("cta1"), document.getElementById("cta2")];
+  if (SIGNUP_URL.startsWith("https://")) {
+    for (const a of ctas) { a.href = SIGNUP_URL; a.rel = "noopener"; }
+  } else {
+    for (const a of ctas) {
+      a.textContent = "Sign-up opens soon";
+      a.setAttribute("aria-disabled", "true");
+      a.removeAttribute("href");
+    }
+    document.getElementById("ctanote").textContent = "The early-access list opens in the next few days.";
+  }
+}
+</script>
+</body>
+</html>
