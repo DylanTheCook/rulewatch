@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prediction market simulator</title>
+<meta name="claude:search" content="An interactive prediction market simulator that runs in the browser. Informed traders, noise traders, longshot buyers and momentum chasers trade against an LMSR market maker while you pick a strategy for your own bot, watch the price chase the hidden true odds, and see who made money. Deep blue page with a live price chart, sliders for the trader mix, a profit leaderboard and calibration bars, like an agent-based market microstructure sandbox.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071433);--ink:light-dark(#0b1f4b,#e8ecf7);--mute:light-dark(#4a5677,#9eabcb);--line:light-dark(#dde2ef,#22335e);--panel:light-dark(#f3f5fb,#0d1d45);--deep:#0b1f4b;--blue:#1559c7;--mag:#e0115f;--pink:#ff8ab5;--good:light-dark(#1559c7,#6fa3ff);--bad:light-dark(#e0115f,#ff5c94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.02em;max-width:18ch}
+.hero p.sub{color:#c7d0e8;max-width:62ch;margin:14px 0 26px;font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.chart{background:#fff;color:var(--deep);border-radius:18px;padding:18px 18px 12px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.chart .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.chart h2{font-size:20px;font-weight:800}
+.chart .meta{color:#4a5677;font-size:14px}
+#cv{display:block;width:100%;height:clamp(240px,40vw,440px);margin-top:10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#4a5677;margin-top:6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ctl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px}
+.ctl h3{font-size:15px;font-weight:700;margin:0 0 8px;color:#fff}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.ctl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;color:#c7d0e8;margin:10px 0}
+.ctl label b{color:#fff;font-weight:700}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--mag);height:28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chips button{background:transparent;color:#e8ecf7;border:1.5px solid rgba(255,255,255,.3);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff;font-weight:700}
+select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:0;padding:0 10px;margin:4px 0 2px;background:#fff;color:var(--deep)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.btns button{min-height:46px;border-radius:12px;border:0;cursor:pointer;font-weight:700;font-size:15px}
+.go{background:var(--mag);color:#fff}
+.fast{background:#fff;color:var(--deep)}
+.reset{grid-column:1/-1;background:transparent;color:#c7d0e8;border:1.5px solid rgba(255,255,255,.25)!important}
+.hint{font-size:13px;color:#9eabcb;margin:10px 0 0}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <h1>Who gets paid in a prediction market?</h1>
+  <p class="sub">Every market has hidden true odds that move as news arrives. An automated market maker quotes a price, four kinds of traders arrive at random, and your bot trades with the strategy you pick. Watch the price chase the truth, then see who ended up with the money.</p>
+  <div class="stage">
+   <figure class="chart" style="margin:0">
+    <div class="top"><h2 id="mtitle">Market 1</h2><span class="meta" id="mmeta">Press Play to start</span></div>
+    <canvas id="cv" aria-label="Price of YES and the true odds over the life of one market"></canvas>
+    <div class="key" id="key"></div>
+   </figure>
+   <form class="ctl" id="ctl" onsubmit="return false">
+    <h3>Crowd</h3>
+    <div class="chips" id="scen"></div>
+    <div class="sl">
+    <label>Informed traders <b id="v_informed"></b><input type="range" id="informed" min="0" max="60" step="1"></label>
+    <label>Noise traders <b id="v_noise"></b><input type="range" id="noise" min="0" max="60" step="1"></label>
+    <label>Longshot buyers <b id="v_longshot"></b><input type="range" id="longshot" min="0" max="60" step="1"></label>
+    <label>Momentum chasers <b id="v_momentum"></b><input type="range" id="momentum" min="0" max="60" step="1"></label>
+    <label>Exchange fee <b id="v_fee"></b><input type="range" id="fee" min="0" max="0.1" step="0.01"></label>
+    <label>Liquidity <b id="v_b"></b><input type="range" id="b" min="20" max="200" step="10"></label>
+    </div>
+    <h3 style="margin-top:14px">Your bot</h3>
+    <select id="bot" aria-label="Your bot's strategy"></select>
+    <p class="hint" id="botdesc"></p>
+    <div class="btns">
+     <button type="button" class="go" id="play">Play</button>
+     <button type="button" class="fast" id="run">Run 300 markets</button>
+     <button type="button" class="reset" id="reset">Reset results</button>
+    </div>
+   </form>
+  </div>
+ </div>
+</header>
+
+<style>
+.board h2,.check h2{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.01em}
+.board .lead{color:var(--mute);margin:8px 0 22px;max-width:70ch}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;align-items:center;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:110px minmax(0,1fr) 84px;font-size:14px}}
+.row .nm{font-weight:700}
+.row .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{position:relative;height:30px;background:var(--panel);border-radius:8px;overflow:hidden}
+.track::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--line)}
+.bar{position:absolute;top:4px;bottom:4px;border-radius:5px}
+.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.you{background:light-dark(#fdeaf1,#2a1030);border-radius:12px;padding:8px 10px;margin:0 -10px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.stats div{font-size:14px;color:var(--mute)}
+.stats b{display:block;font:800 clamp(26px,3vw,34px)/1.1 "Red Hat Display",sans-serif;color:var(--ink)}
+.sum{margin-top:16px;font-size:14px;color:var(--mute)}
+</style>
+<section class="band board">
+ <div class="wrap">
+  <h2 id="verdict">Press Play or Run 300 markets</h2>
+  <p class="lead" id="lead">Profit and loss in points across every market played so far. Every trader starts with 1,000 points; your bot risks at most 50 per market.</p>
+  <div class="rows" id="rows"></div>
+  <div class="stats" id="stats"></div>
+  <p class="sum" id="sum"></p>
+ </div>
+</section>
+
+<style>
+.check{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h3{font-size:19px;font-weight:800}
+.two p{color:var(--mute);margin:6px 0 14px;font-size:15px}
+.cal{display:grid;gap:6px}
+.cr{display:grid;grid-template-columns:64px minmax(0,1fr) 74px;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.ct{position:relative;height:22px;background:var(--bg);border-radius:6px}
+.ct span{position:absolute;top:3px;bottom:3px;left:0;border-radius:4px}
+.ct .p{background:var(--line)}
+.ct .w{background:var(--mag);height:6px;top:8px;bottom:auto}
+.disc{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:8px}
+.disc div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;height:100%}
+.disc span{display:block;border-radius:4px 4px 0 0}
+.dl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+<section class="band check">
+ <div class="wrap">
+  <h2>Were the prices honest?</h2>
+  <div class="two">
+   <div>
+    <h3>Calibration</h3>
+    <p>Grey bar: the average price in each band. Pink line and the number after the arrow: how often YES actually won. When they match, prices were fair.</p>
+    <div class="cal" id="cal"></div>
+   </div>
+   <div>
+    <h3>How fast prices found the truth</h3>
+    <p>Prediction error over a market's life, from open to close (lower is better). Blue: the market's price. Pink: the best possible guess from the true odds.</p>
+    <div class="disc" id="disc"></div>
+    <div class="dl"><span>Open</span><span>Close</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--deep);color:#c7d0e8;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+.foot a{color:#fff;font-weight:700}
+</style>
+<footer class="band foot">
+ <div class="wrap">
+  <span>Simulated traders, not real market data. Research and education only, not financial advice.</span>
+  <span><a href="https://github.com/DylanTheCook/prediction-market-simulator">Python version on GitHub</a> · <a href="https://dylancook8.gumroad.com/l/research-kit">Research kit</a> · by Dylan Cook</span>
+ </div>
+</footer>
+
+<script>
+{
+const SCEN={
+ balanced:{informed:20,error:.10,noise:40,longshot:15,momentum:10,rate:3,b:100,fee:0},
+ smart:{informed:60,error:.05,noise:10,longshot:0,momentum:0,rate:3,b:100,fee:0},
+ lottery:{informed:10,error:.10,noise:20,longshot:50,momentum:5,rate:3,b:100,fee:0},
+ momentum:{informed:10,error:.10,noise:20,longshot:5,momentum:50,rate:3,b:100,fee:0},
+ fees:{informed:20,error:.10,noise:40,longshot:15,momentum:10,rate:3,b:100,fee:.07},
+ thin:{informed:20,error:.10,noise:40,longshot:15,momentum:10,rate:1,b:30,fee:0}};
+const SNAME={balanced:"Balanced",smart:"Smart money",lottery:"Lottery crowd",momentum:"Momentum crowd",fees:"High fees",thin:"Thin market"};
+const TYPES=["informed","noise","longshot","momentum"];
+const TCOL={informed:"#1559c7",noise:"#8a94ad",longshot:"#f2a200",momentum:"#16a39a"};
+const TNAME={informed:"Informed",noise:"Noise",longshot:"Longshot",momentum:"Momentum"};
+const TDESC={informed:"see the true odds, with error",noise:"bet at random",longshot:"buy anything under 20¢",momentum:"buy what just rose"};
+const LOOKBACK=5,BOT_CAP=50,STEPS=60;
+const BOTS={
+ sell_longshots:["Sell longshots","Bets against anything under 10¢ or over 90¢.",v=>v.price<.1?["no",5]:v.price>.9?["yes",5]:null],
+ buy_longshots:["Buy longshots","Buys anything under 10¢ or over 90¢, like a lottery ticket.",v=>v.price<.1?["yes",5]:v.price>.9?["no",5]:null],
+ momentum:["Momentum","Buys whatever moved 4¢ or more over the last 5 steps.",v=>{const d=v.price-v.past;return d>.04?["yes",10]:d<-.04?["no",10]:null}],
+ fade:["Fade momentum","Bets against any 4¢ move over the last 5 steps.",v=>{const d=v.price-v.past;return d>.04?["no",10]:d<-.04?["yes",10]:null}],
+ informed:["Informed","Sees the true odds with a little error and bets when the price is off by 5¢ (a cheat, to show what an edge looks like).",v=>{const q=Math.min(.99,Math.max(.01,v.truth+v.g()*.05)),p=v.price;return q>p+.05?["yes",Math.min(25,v.cash*.25*(q-p)/(1-p))]:q<p-.05?["no",Math.min(25,v.cash*.25*(p-q)/p)]:null}],
+ none:["No bot","Your bot sits out and just watches.",()=>null]};
+
+// ---------- maths ----------
+function rngOf(seed){let a=seed>>>0;const r=()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};let spare=null;r.g=()=>{if(spare!==null){const s=spare;spare=null;return s}let u,v,s;do{u=r()*2-1;v=r()*2-1;s=u*u+v*v}while(s>=1||s===0);const m=Math.sqrt(-2*Math.log(s)/s);spare=v*m;return u*m};return r}
+const lse=(a,b)=>{const m=Math.max(a,b);return m+Math.log(Math.exp(a-m)+Math.exp(b-m))};
+const costF=(qy,qn,b)=>b*lse(qy/b,qn/b);
+const priceY=(qy,qn,b)=>1/(1+Math.exp((qn-qy)/b));
+function sharesFor(qy,qn,b,yes,pts){const base=costF(qy,qn,b);const c=s=>yes?costF(qy+s,qn,b)-base:costF(qy,qn+s,b)-base;let lo=0,hi=1;while(c(hi)<pts&&hi<1e7)hi*=2;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(c(m)<pts)lo=m;else hi=m}return lo}
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return s*y}
+const phi=x=>.5*(1+erf(x/Math.SQRT2));
+
+// ---------- simulation (same rules as market_simulator.py) ----------
+function makeSim(cfg,bot,seed){
+ const rng=rngOf(seed);
+ const S={cfg,bot,rng,pop:[],you:{cash:1000,trades:0,cost:0,paid:0},tc:{},tp:{},mm:0,fees:0,n:0,markets:0,
+  cal:Array.from({length:10},()=>[0,0,0]),disc:Array.from({length:10},()=>[0,0,0]),m:null};
+ TYPES.forEach(t=>{S.tc[t]=0;S.tp[t]=0;for(let i=0;i<cfg[t];i++)S.pop.push({type:t,cash:1000})});
+ return S}
+function poisson(r,lam){let k=0,p=1;const L=Math.exp(-lam);for(;;){p*=r();if(p<=L)return k;k++}}
+function startMarket(S){S.m={c:S.rng.g()*.9,w:0,qy:0,qn:0,pos:new Map(),spent:0,hist:[],truth:[],st:0,marks:[],out:null}}
+function trade(S,who,key,yes,pts){const m=S.m,b=S.cfg.b;pts=Math.min(pts,who.cash);if(pts<.5)return 0;const s=sharesFor(m.qy,m.qn,b,yes,pts);const avg=pts/s;const f=S.cfg.fee*s*avg*(1-avg);if(pts+f>who.cash)return 0;
+ if(yes)m.qy+=s;else m.qn+=s;who.cash-=pts+f;S.mm+=pts;S.fees+=f;S.n++;
+ if(!m.pos.has(key))m.pos.set(key,[0,0]);m.pos.get(key)[yes?0:1]+=s;
+ if(key==="you"){who.trades++;who.cost+=pts+f}else S.tc[who.type]+=pts+f;return pts}
+function stepMarket(S){const m=S.m,b=S.cfg.b,r=S.rng,st=m.st,t=st/STEPS;
+ const tp=phi((m.w-m.c)/Math.sqrt(1-t));let p=priceY(m.qy,m.qn,b);m.hist.push(p);m.truth.push(tp);
+ const k=S.pop.length?poisson(r,S.cfg.rate):0;
+ for(let j=0;j<k;j++){const i=Math.floor(r()*S.pop.length),tr=S.pop[i];p=priceY(m.qy,m.qn,b);let done=0;
+  if(tr.type==="informed"){const q=Math.min(.99,Math.max(.01,tp+r.g()*S.cfg.error));if(q>p+.03)done=trade(S,tr,i,true,Math.min(60,tr.cash*.25*(q-p)/(1-p)));else if(q<p-.03)done=trade(S,tr,i,false,Math.min(60,tr.cash*.25*(p-q)/p))}
+  else if(tr.type==="noise")done=trade(S,tr,i,r()<.5,1-Math.log(1-r())*8);
+  else if(tr.type==="longshot"){if(p<.2)done=trade(S,tr,i,true,2+r()*8);else if(p>.8)done=trade(S,tr,i,false,2+r()*8);else if(r()<.3)done=trade(S,tr,i,r()<.5,2+r()*8)}
+  else{const d=p-m.hist[Math.max(0,m.hist.length-1-LOOKBACK)];if(d>.03)done=trade(S,tr,i,true,10);else if(d<-.03)done=trade(S,tr,i,false,10)}
+  if(done)m.marks.push([st+j/(k+1),priceY(m.qy,m.qn,b),tr.type])}
+ if(m.spent<BOT_CAP){p=priceY(m.qy,m.qn,b);const o=BOTS[S.bot][2]({price:p,past:m.hist[Math.max(0,m.hist.length-1-LOOKBACK)],truth:tp,cash:S.you.cash,g:r.g});
+  if(o){const d=trade(S,S.you,"you",o[0]==="yes",Math.min(o[1],BOT_CAP-m.spent));m.spent+=d;if(d)m.marks.push([st+.95,priceY(m.qy,m.qn,b),"you"])}}
+ m.w+=r.g()*Math.sqrt(1/STEPS);m.st++;
+ if(m.st>=STEPS)settle(S)}
+function settle(S){const m=S.m,out=m.w>m.c?1:0;m.out=out;
+ m.hist.forEach((p,st)=>{const k=Math.min(9,Math.floor(p*10));S.cal[k][0]++;S.cal[k][1]+=p;S.cal[k][2]+=out;const d=Math.min(9,Math.floor(st/STEPS*10));S.disc[d][0]++;S.disc[d][1]+=(p-out)**2;S.disc[d][2]+=(m.truth[st]-out)**2});
+ for(const [key,[ys,ns]] of m.pos){const pay=out?ys:ns;S.mm-=pay;if(key==="you"){S.you.cash+=pay;S.you.paid+=pay}else{S.pop[key].cash+=pay;S.tp[S.pop[key].type]+=pay}}
+ S.markets++}
+
+// ---------- page ----------
+const $=id=>document.getElementById(id);
+const fmt=x=>(x<0?"−":x>0?"+":"")+Math.abs(Math.round(x)).toLocaleString("en-US");
+let cfg={...SCEN.lottery},scen="lottery",bot="sell_longshots",seed=7,sim,timer=null;
+function load(){try{const s=JSON.parse(localStorage.getItem("pmsim")||"null");if(s&&s.cfg){cfg={...cfg,...s.cfg};scen=s.scen||"";bot=BOTS[s.bot]?s.bot:bot}}catch(e){}}
+function save(){try{localStorage.setItem("pmsim",JSON.stringify({cfg,scen,bot}))}catch(e){}}
+function syncControls(){$("scen").innerHTML=Object.keys(SCEN).map(k=>`<button type="button" data-s="${k}" aria-pressed="${k===scen}">${SNAME[k]}</button>`).join("");
+ ["informed","noise","longshot","momentum","fee","b"].forEach(k=>{$(k).value=cfg[k];$("v_"+k).textContent=k==="fee"?Math.round(cfg[k]*100)+"%":cfg[k]});
+ $("bot").value=bot;$("botdesc").textContent=BOTS[bot][1]}
+function fresh(){stop();sim=makeSim({...cfg},bot,seed);startMarket(sim);drawChart();render()}
+function stop(){if(timer){clearInterval(timer);timer=null}$("play").textContent="Play"}
+function tick(){if(sim.m.out!==null)startMarket(sim);stepMarket(sim);drawChart();if(sim.m.out!==null)render()}
+function play(){if(timer){stop();return}$("play").textContent="Pause";const slow=matchMedia("(prefers-reduced-motion:reduce)").matches;timer=setInterval(tick,slow?400:70)}
+function runFast(){stop();const target=sim.markets+300;if(sim.m.out===null&&sim.m.st>0){while(sim.m.out===null)stepMarket(sim)}while(sim.markets<target){startMarket(sim);while(sim.m.out===null)stepMarket(sim)}drawChart();render()}
+
+function drawChart(){const cv=$("cv"),r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);
+ const W=r.width,H=r.height,L=34,R=8,T=8,B=24,pw=W-L-R,ph=H-T-B,m=sim.m;
+ const X=s=>L+s/STEPS*pw,Y=p=>T+(1-p)*ph;
+ x.font="12px 'Red Hat Text',sans-serif";x.fillStyle="#4a5677";x.strokeStyle="#e3e7f2";x.lineWidth=1;
+ [0,.25,.5,.75,1].forEach(p=>{x.beginPath();x.moveTo(L,Y(p));x.lineTo(W-R,Y(p));x.stroke();x.fillText(Math.round(p*100)+"¢",2,Y(p)+4)});
+ x.fillText("Open",L,H-6);x.textAlign="right";x.fillText("Close",W-R,H-6);x.textAlign="left";
+ const line=(arr,col,w,dash)=>{if(!arr.length)return;x.beginPath();x.setLineDash(dash);x.strokeStyle=col;x.lineWidth=w;arr.forEach((p,i)=>i?x.lineTo(X(i),Y(p)):x.moveTo(X(i),Y(p)));x.stroke();x.setLineDash([])};
+ line(m.truth,"#e0115f",2,[6,5]);line(m.hist,"#0b1f4b",3,[]);
+ m.marks.forEach(([s,p,t])=>{x.beginPath();x.fillStyle=t==="you"?"#e0115f":TCOL[t];x.arc(X(s),Y(p),t==="you"?5:3.2,0,7);x.fill();if(t==="you"){x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke()}});
+ if(m.out!==null){x.font="800 15px 'Red Hat Display',sans-serif";x.fillStyle=m.out?"#1559c7":"#e0115f";x.textAlign="right";x.fillText(m.out?"Settled YES":"Settled NO",W-R-4,Y(m.out?.92:.08)+5);x.textAlign="left"}
+ const last=m.hist.length?m.hist[m.hist.length-1]:.5,tr=m.truth.length?m.truth[m.truth.length-1]:.5;
+ $("mtitle").textContent=`Market ${sim.markets+(m.out===null?1:0)}`;
+ $("mmeta").textContent=m.hist.length?`Price ${Math.round(last*100)}¢ · true odds ${Math.round(tr*100)}%`:"Press Play to start"}
+new ResizeObserver(()=>sim&&drawChart()).observe($("cv"));
+
+function render(){const S=sim;const rows=TYPES.filter(t=>S.cfg[t]>0).map(t=>{const pnl=S.tp[t]-S.tc[t];const ahead=S.pop.filter(p=>p.type===t&&p.cash>1000).length;return{nm:TNAME[t]+" traders",sub:`${S.cfg[t]} · ${TDESC[t]}`,v:pnl,c:TCOL[t],extra:`${ahead}/${S.cfg[t]} ahead`}});
+ const yb=S.you.paid-S.you.cost;rows.push({nm:"Your bot",sub:BOTS[S.bot][0],v:yb,c:"#e0115f",you:1});
+ rows.push({nm:"Market maker",sub:"quotes every price",v:S.mm,c:"#4a5677"});
+ if(S.cfg.fee>0)rows.push({nm:"Exchange fees",sub:`${Math.round(S.cfg.fee*100)}% formula`,v:S.fees,c:"#4a5677"});
+ const mx=Math.max(1,...rows.map(r=>Math.abs(r.v)));
+ $("rows").innerHTML=rows.map(r=>{const w=Math.abs(r.v)/mx*50;return`<div class="row${r.you?" you":""}"><div class="nm">${r.nm}<small>${r.sub}</small></div><div class="track"><span class="bar" style="background:${r.c};${r.v>=0?`left:50%`:`right:50%`};width:${w}%"></span></div><div class="val" style="color:${r.v>=0?"var(--good)":"var(--bad)"}">${fmt(r.v)}</div></div>`}).join("");
+ const ret=S.you.cost?yb/S.you.cost*100:0;
+ if(!S.markets){$("verdict").textContent="Press Play or Run 300 markets";$("stats").innerHTML="";$("sum").textContent="";}
+ else{const best=rows.filter(r=>!r.you&&r.nm!=="Exchange fees").sort((a,b)=>b.v-a.v)[0];
+  $("verdict").textContent=S.you.cost?`Your bot ${yb>=0?"made":"lost"} ${Math.abs(ret).toFixed(1)}% on what it risked. ${best.nm} did best.`:`${best.nm} did best.`;
+  $("stats").innerHTML=[["Markets played",S.markets.toLocaleString("en-US")],["Trades",S.n.toLocaleString("en-US")],["Your bot's trades",S.you.trades.toLocaleString("en-US")],["Points your bot risked",Math.round(S.you.cost).toLocaleString("en-US")]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join("");
+  const total=TYPES.reduce((s,t)=>s+S.tp[t]-S.tc[t],0)+yb+S.mm+S.fees;
+  $("sum").textContent=`Zero-sum check: traders + your bot + market maker + fees = ${Math.abs(total)<.01?"0":total.toFixed(2)}. Market maker's worst possible loss: ${Math.round(S.cfg.b*Math.log(2)*S.markets).toLocaleString("en-US")} points.`}
+ $("cal").innerHTML=S.cal.map((c,i)=>{if(!c[0])return"";const ap=c[1]/c[0],wr=c[2]/c[0];return`<div class="cr"><span>${i*10}–${i*10+10}¢</span><div class="ct"><span class="p" style="width:${ap*100}%"></span><span class="w" style="width:${wr*100}%"></span></div><span>${Math.round(ap*100)}¢ → ${Math.round(wr*100)}%</span></div>`}).join("")||`<p>No markets yet.</p>`;
+ const dm=Math.max(.01,...S.disc.filter(d=>d[0]).map(d=>d[1]/d[0]));
+ $("disc").innerHTML=S.disc.map(d=>d[0]?`<div title="market ${(d[1]/d[0]).toFixed(3)}, best ${(d[2]/d[0]).toFixed(3)}"><span style="height:${d[1]/d[0]/dm*48}%;background:var(--blue)"></span><span style="height:${d[2]/d[0]/dm*48}%;background:var(--mag)"></span></div>`:"").join("")}
+
+$("key").innerHTML=[["#0b1f4b","Price of YES"],["#e0115f","True odds (dashed)"],...TYPES.map(t=>[TCOL[t],TNAME[t]]),["#e0115f","Your bot"]].map(([c,n])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+$("bot").innerHTML=Object.entries(BOTS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+$("scen").addEventListener("click",e=>{const k=e.target.closest("button")?.dataset.s;if(!k)return;scen=k;cfg={...SCEN[k]};syncControls();save();fresh()});
+["informed","noise","longshot","momentum","fee","b"].forEach(k=>$(k).addEventListener("input",e=>{cfg[k]=+e.target.value;scen="";syncControls();save();fresh()}));
+$("bot").addEventListener("change",e=>{bot=e.target.value;syncControls();save();fresh()});
+$("play").addEventListener("click",play);$("run").addEventListener("click",runFast);
+$("reset").addEventListener("click",()=>{seed++;fresh()});
+load();syncControls();fresh();runFast();
+}
+</script>
+</body>
+</html>
