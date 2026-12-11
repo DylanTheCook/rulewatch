@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant Interview Trainer · Quant Notes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<style>
+:root{--paper:#f2ede3;--ink:#1c1a17;--muted:#6b6457;--rule:#b9b1a2;--accent:#6e1f1f;--good:#2f5d3a;--card:#f7f3eb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-size:19px;line-height:1.5;
+  font-feature-settings:"onum" 1,"kern" 1;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .40 0 0 0 0 .33 0 0 0 .5 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.wrap{max-width:760px;margin:0 auto;padding:36px 24px 80px;position:relative}
+header{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#4a443b;
+  border-bottom:1.5px solid var(--ink);padding-bottom:10px;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid #8a8274}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:52px;line-height:1.05;margin:34px 0 6px}
+h1 i{font-style:italic}
+.lede{font-style:italic;color:var(--muted);margin:0 0 26px;font-size:20px}
+nav{display:flex;gap:26px;white-space:nowrap;border-bottom:1px solid var(--rule);margin-bottom:28px}
+nav button{background:none;border:0;padding:8px 0 10px;font:500 14px "EB Garamond",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{border:1px solid var(--rule);background:transparent;border-radius:2px;padding:4px 10px;font:15px "EB Garamond",Georgia,serif;color:var(--muted);cursor:pointer}
+.chip.on{border-color:var(--ink);color:var(--ink);background:var(--card)}
+.card{background:var(--card);border:1px solid var(--rule);padding:28px 30px 26px;position:relative}
+.eyebrow{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;justify-content:space-between;gap:12px}
+.eyebrow span:last-child{color:var(--muted);letter-spacing:.12em}
+.q{font-size:24px;line-height:1.45;margin:0 0 22px}
+.row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:160px;font:22px "EB Garamond",Georgia,serif;padding:8px 12px;border:1px solid var(--ink);background:#fffdf8;color:var(--ink);border-radius:0;outline:none}
+input[type=text]:focus{box-shadow:0 0 0 2px rgba(28,26,23,.12)}
+.btn{font:500 14px "EB Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;padding:10px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;border-radius:0}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.links{display:flex;gap:22px;margin-top:16px;font-size:16px}
+.links a{color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.verdict{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:18px 0 0;min-height:1em}
+.verdict.good{color:var(--good)} .verdict.bad{color:var(--accent)}
+.note{border-top:1px solid var(--rule);margin-top:18px;padding-top:14px;font-size:18px}
+.note b{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-style:italic;font-size:16px;margin-top:14px}
+.big{font-family:"Cormorant Garamond",Georgia,serif;font-size:64px;line-height:1;font-feature-settings:"lnum" 1}
+.timer{font-feature-settings:"lnum" 1,"tnum" 1}
+table{width:100%;border-collapse:collapse;font-feature-settings:"lnum" 1,"tnum" 1;margin-top:18px}
+th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border-bottom:1.5px solid var(--ink);padding:0 8px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 8px 10px 0;vertical-align:top;font-size:17px}
+td.r,th.r{text-align:right}
+.bar{height:6px;background:#e4ddd0;position:relative;margin-top:6px}.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.hide{display:none}
+footer{margin-top:46px;border-top:1px solid var(--rule);padding-top:12px;color:var(--muted);font-style:italic;font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted)}
+@media (max-width:560px){nav{gap:16px}nav button{letter-spacing:.12em;font-size:13px}h1{font-size:40px}.card{padding:22px 18px}.q{font-size:21px}.wrap{padding:24px 16px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span>Quant Notes</span><span>Trainer</span></header>
+  <h1>Quant interview <i>trainer.</i></h1>
+  <p class="lede">Unlimited randomized problems. Type an answer as a fraction, decimal or percent. Problems you miss come back until you get them.</p>
+  <nav>
+    <button data-tab="practice" class="on">Practice</button>
+    <button data-tab="mock">Mock interview</button>
+    <button data-tab="progress">Progress</button>
+  </nav>
+
+  <section id="practice">
+    <div class="chips" id="chips"></div>
+    <div class="card">
+      <div class="eyebrow"><span id="p-topic"></span><span id="p-tag"></span></div>
+      <p class="q" id="p-q"></p>
+      <div class="row"><input type="text" id="p-in" autocomplete="off" placeholder="Your answer"><button class="btn" id="p-check">Check</button><button class="btn ghost hide" id="p-next">Next</button></div>
+      <div class="verdict" id="p-verdict"></div>
+      <div class="links"><a id="p-hint">Hint</a><a id="p-sol">Show solution</a><a id="p-skip">Skip</a></div>
+      <div class="note hide" id="p-hint-box"><b>Hint</b><span></span></div>
+      <div class="note hide" id="p-sol-box"><b>Solution</b><span></span></div>
+    </div>
+    <div class="meta"><span id="p-session">This session: 0 / 0</span><span id="p-streak">Streak 0</span></div>
+  </section>
+
+  <section id="mock" class="hide">
+    <div id="m-start" class="card">
+      <div class="eyebrow"><span>Mock interview</span><span>10 questions · 20 minutes</span></div>
+      <p class="q">A mixed set across every topic, timed like a first-round interview. No hints. You see the solutions at the end.</p>
+      <button class="btn" id="m-go">Begin</button>
+    </div>
+    <div id="m-run" class="card hide">
+      <div class="eyebrow"><span id="m-count"></span><span class="timer" id="m-timer">20:00</span></div>
+      <p class="q" id="m-q"></p>
+      <div class="row"><input type="text" id="m-in" autocomplete="off" placeholder="Your answer"><button class="btn" id="m-submit">Submit</button></div>
+      <div class="links"><a id="m-pass">Pass</a><a id="m-end">End interview</a></div>
+    </div>
+    <div id="m-done" class="hide">
+      <div class="card">
+        <div class="eyebrow"><span>Result</span><span id="m-time" class="timer"></span></div>
+        <div class="big" id="m-score"></div>
+        <p class="lede" id="m-comment" style="margin-top:10px"></p>
+        <table id="m-table"></table>
+        <div style="margin-top:22px"><button class="btn" id="m-again">Another mock</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="progress" class="hide">
+    <div class="card">
+      <div class="eyebrow"><span>Your progress</span><span id="g-total"></span></div>
+      <table id="g-table"></table>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" id="g-reset">Reset progress</button></div>
+      <p class="meta" style="justify-content:flex-start" id="g-note"></p>
+    </div>
+  </section>
+
+  <footer><span>Quant Notes · problems checked by simulation</span><span>More: <a href="https://dylancook8.gumroad.com/l/probability-drills" target="_blank" rel="noopener">40 probability drills, solved</a></span></footer>
+</div>
+
+<script>
+// GEN-START
+// Problem generators. Each returns {topic, q, ans, exact, tol, hint, sol, sim?}
+// ans: numeric answer. exact: display string. tol: accepted absolute error.
+// sim(rng): one simulated trial returning a number whose average should equal ans (for testing).
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a || 1; }
+function frac(n, d) { if (d < 0) { n = -n; d = -d; } const g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + "/" + d; }
+function choose(n, k) { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
+function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+function rint(rng, a, b) { return a + Math.floor(rng() * (b - a + 1)); }
+function die(rng, n) { return 1 + Math.floor(rng() * n); }
+function shuffle(rng, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function dec(x, p) { return (+x.toFixed(p)).toString(); }
+const PROB_TOL = 0.0025;
+
+const GENERATORS = [
+  // ---------------- Counting ----------------
+  { topic: "Counting", id: "dice-sum", make(rng) {
+      const s = rint(rng, 2, 12), w = 6 - Math.abs(s - 7);
+      return { q: `You roll two fair dice. What is the probability their total is exactly ${s}?`,
+        ans: w / 36, exact: frac(w, 36), tol: PROB_TOL,
+        hint: "Count the ordered pairs (first die, second die) that add up to the total. There are 36 pairs in all.",
+        sol: `Ordered pairs adding to ${s}: ${w}. Out of 36 equally likely pairs, that's ${frac(w, 36)}.`,
+        sim: r => (die(r, 6) + die(r, 6) === s ? 1 : 0) };
+  } },
+  { topic: "Counting", id: "committee", make(rng) {
+      const n = rint(rng, 6, 12), k = rint(rng, 3, Math.min(5, n - 1));
+      return { q: `A committee of ${k} is chosen at random from ${n} people, including Alex and Blake. What is the probability both Alex and Blake are on it?`,
+        ans: k * (k - 1) / (n * (n - 1)), exact: frac(k * (k - 1), n * (n - 1)), tol: PROB_TOL,
+        hint: "Fix Alex and Blake on the committee and count how many ways to fill the remaining seats.",
+        sol: `Committees with both: C(${n - 2},${k - 2}) = ${choose(n - 2, k - 2)}. All committees: C(${n},${k}) = ${choose(n, k)}. Ratio = ${frac(choose(n - 2, k - 2), choose(n, k))}. (Shortcut: (${k}/${n}) x (${k - 1}/${n - 1}).)`,
+        sim: r => { const c = shuffle(r, [...Array(n).keys()]).slice(0, k); return c.includes(0) && c.includes(1) ? 1 : 0; } };
+  } },
+  { topic: "Counting", id: "binomial-atleast", make(rng) {
+      const n = rint(rng, 3, 6), k = rint(rng, 1, n - 1);
+      let w = 0; for (let j = k; j <= n; j++) w += choose(n, j);
+      return { q: `You flip ${n} fair coins. What is the probability of at least ${k} head${k > 1 ? "s" : ""}?`,
+        ans: w / 2 ** n, exact: frac(w, 2 ** n), tol: PROB_TOL,
+        hint: "Count outcomes with each number of heads using C(n, j), or count the complement.",
+        sol: `Outcomes with at least ${k} heads: ${Array.from({ length: n - k + 1 }, (_, i) => `C(${n},${k + i})`).join(" + ")} = ${w}, out of ${2 ** n}. So ${frac(w, 2 ** n)}.`,
+        sim: r => { let h = 0; for (let i = 0; i < n; i++) h += r() < .5; return h >= k ? 1 : 0; } };
+  } },
+  // ---------------- Conditional probability ----------------
+  { topic: "Conditional probability", id: "cond-sum", make(rng) {
+      for (;;) {
+        const s = rint(rng, 4, 10);
+        const pairs = []; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b === s) pairs.push([a, b]);
+        const vals = [...new Set(pairs.flat())];
+        const v = pick(rng, vals);
+        const good = pairs.filter(p => p[0] === v || p[1] === v).length;
+        if (good === pairs.length) continue;
+        return { q: `You roll two fair dice and are told the total is ${s}. What is the probability that at least one die shows a ${v}?`,
+          ans: good / pairs.length, exact: frac(good, pairs.length), tol: PROB_TOL,
+          hint: `List the ordered pairs that add to ${s}. Each one is equally likely.`,
+          sol: `Pairs adding to ${s}: ${pairs.map(p => "(" + p + ")").join(", ")}. ${good} of these ${pairs.length} contain a ${v}, so ${frac(good, pairs.length)}.`,
+          sim: r => { for (;;) { const a = die(r, 6), b = die(r, 6); if (a + b === s) return a === v || b === v ? 1 : 0; } } };
+      }
+  } },
+  { topic: "Conditional probability", id: "bayes-test", make(rng) {
+      const prev = pick(rng, [1, 2, 5, 10]), sens = pick(rng, [80, 90, 95]), fp = pick(rng, [5, 10, 20]);
+      const tp = prev * sens, fpp = (100 - prev) * fp;     // per 10,000 people
+      return { q: `${prev}% of people have a condition. A test detects it ${sens}% of the time when it's there, and wrongly flags ${fp}% of people who don't have it. Someone tests positive. What is the probability they have the condition?`,
+        ans: tp / (tp + fpp), exact: frac(tp, tp + fpp), tol: PROB_TOL,
+        hint: "Picture 10,000 people. How many have it and test positive? How many don't have it but test positive?",
+        sol: `Out of 10,000: ${prev * 100} have it and ${tp} of them test positive. ${(100 - prev) * 100} don't, and ${fpp} of them test positive anyway. So ${tp} / (${tp} + ${fpp}) = ${frac(tp, tp + fpp)} ≈ ${dec(tp / (tp + fpp), 3)}.`,
+        sim: r => { for (;;) { const has = r() < prev / 100; const pos = has ? r() < sens / 100 : r() < fp / 100; if (pos) return has ? 1 : 0; } } };
+  } },
+  { topic: "Conditional probability", id: "two-coins", make(rng) {
+      const [bn, bd] = pick(rng, [[3, 4], [2, 3], [4, 5]]), k = rint(rng, 1, 3);
+      const pb = (bn / bd) ** k, pf = 0.5 ** k;
+      const num = bn ** k * 2 ** k, den = bn ** k * 2 ** k + bd ** k;   // P(biased | k heads) = pb/(pb+pf)
+      return { q: `A bag has two coins: a fair one and one that lands heads ${bn}/${bd} of the time. You pick one at random and flip it ${k} time${k > 1 ? "s" : ""}: ${k > 1 ? "all heads" : "heads"}. What is the probability you're holding the biased coin?`,
+        ans: pb / (pb + pf), exact: frac(num, den), tol: PROB_TOL,
+        hint: "Compare how likely the result is under each coin. The prior is 50/50, so it cancels.",
+        sol: `P(result | biased) = (${bn}/${bd})^${k}, P(result | fair) = (1/2)^${k}. Posterior = ${dec(pb, 4)} / (${dec(pb, 4)} + ${dec(pf, 4)}) = ${frac(num, den)} ≈ ${dec(pb / (pb + pf), 3)}.`,
+        sim: r => { for (;;) { const biased = r() < .5, p = biased ? bn / bd : .5; let ok = true; for (let i = 0; i < k; i++) if (r() >= p) ok = false; if (ok) return biased ? 1 : 0; } } };
+  } },
+  // ---------------- Expectation ----------------
+  { topic: "Expectation", id: "distinct-faces", make(rng) {
+      const n = rint(rng, 2, 6);
+      return { q: `You roll a fair die ${n} times. What is the expected number of different faces that show up?`,
+        ans: 6 * (1 - (5 / 6) ** n), exact: frac(6 * (6 ** n - 5 ** n), 6 ** n), tol: 0.005,
+        hint: "For each face, what's the chance it appears at least once? Add those up (linearity of expectation).",
+        sol: `Each face is missed every time with probability (5/6)^${n}, so appears with probability 1 − (5/6)^${n}. Six faces: 6(1 − (5/6)^${n}) = ${frac(6 * (6 ** n - 5 ** n), 6 ** n)} ≈ ${dec(6 * (1 - (5 / 6) ** n), 3)}.`,
+        sim: r => { const s = new Set(); for (let i = 0; i < n; i++) s.add(die(r, 6)); return s.size; } };
+  } },
+  { topic: "Expectation", id: "before-first", make(rng) {
+      const N = rint(rng, 8, 20), k = rint(rng, 1, 4);
+      return { q: `A deck of ${N} cards contains ${k} red card${k > 1 ? "s" : ""}; the rest are black. After shuffling, how many black cards come before the first red card, on average?`,
+        ans: (N - k) / (k + 1), exact: frac(N - k, k + 1), tol: 0.005,
+        hint: "Pick one black card. Among it and the red cards, each is equally likely to come first.",
+        sol: `A given black card beats all ${k} red cards with probability 1/${k + 1}. There are ${N - k} black cards, so the answer is ${N - k}/${k + 1} = ${frac(N - k, k + 1)}.`,
+        sim: r => { const d = shuffle(r, Array.from({ length: N }, (_, i) => i < k)); return d.indexOf(true); } };
+  } },
+  { topic: "Expectation", id: "max-two-dice", make(rng) {
+      const n = pick(rng, [4, 6, 8, 10]);
+      let s = 0; for (let x = 1; x <= n; x++) s += x * (2 * x - 1);
+      return { q: `You roll two fair ${n}-sided dice (numbered 1 to ${n}). What is the expected value of the larger one?`,
+        ans: s / (n * n), exact: frac(s, n * n), tol: 0.005,
+        hint: `P(max ≤ x) = (x/${n})². So P(max = x) = (2x − 1)/${n * n}.`,
+        sol: `E[max] = Σ x(2x − 1)/${n * n} over x = 1..${n} = ${s}/${n * n} = ${frac(s, n * n)} ≈ ${dec(s / (n * n), 3)}.`,
+        sim: r => Math.max(die(r, n), die(r, n)) };
+  } },
+  { topic: "Expectation", id: "reroll", make(rng) {
+      const n = pick(rng, [4, 6, 8, 10, 12]);
+      const m = (n + 1) / 2;   // value of rerolling
+      let num = 0; for (let x = 1; x <= n; x++) num += Math.max(x, m);
+      return { q: `You roll a fair ${n}-sided die and win its value in dollars. You may reroll once, but then you must keep the second roll. With the best strategy, what is the game worth?`,
+        ans: num / n, exact: frac(num * 2, n * 2), tol: 0.005,
+        hint: `A reroll is worth its average, ${dec(m, 1)}. Keep the first roll only if it beats that.`,
+        sol: `Keep any roll above ${dec(m, 1)}; otherwise reroll (worth ${dec(m, 1)}). Value = (1/${n}) Σ max(x, ${dec(m, 1)}) = ${frac(num * 2, n * 2)} = ${dec(num / n, 4)}.`,
+        sim: r => { const a = die(r, n); return a > m ? a : die(r, n); } };
+  } },
+  { topic: "Expectation", id: "birth-month", make(rng) {
+      const k = rint(rng, 4, 16);
+      return { q: `In a group of ${k} people, what is the expected number of pairs who share a birth month? (Assume all 12 months are equally likely.)`,
+        ans: choose(k, 2) / 12, exact: frac(choose(k, 2), 12), tol: 0.005,
+        hint: "Count the pairs, then multiply by the chance any one pair matches.",
+        sol: `C(${k},2) = ${choose(k, 2)} pairs, each matching with probability 1/12: ${frac(choose(k, 2), 12)} ≈ ${dec(choose(k, 2) / 12, 3)}.`,
+        sim: r => { const c = new Array(12).fill(0); for (let i = 0; i < k; i++) c[Math.floor(r() * 12)]++; return c.reduce((s, v) => s + v * (v - 1) / 2, 0); } };
+  } },
+  // ---------------- Waiting times ----------------
+  { topic: "Waiting times", id: "pattern-wait", make(rng) {
+      const L = pick(rng, [2, 3, 3]);
+      const pat = Array.from({ length: L }, () => (rng() < .5 ? "H" : "T")).join("");
+      let e = 0; const terms = [];
+      for (let k = 1; k <= L; k++) if (pat.slice(0, k) === pat.slice(L - k)) { e += 2 ** k; terms.push(2 ** k); }
+      return { q: `You flip a fair coin until the sequence ${pat} first appears. What is the expected number of flips?`,
+        ans: e, exact: String(e), tol: 0.01,
+        hint: "Track how much of the pattern you've matched so far, and write an equation for the expected flips left from each state. Watch where a failure sends you back to.",
+        sol: `Solving the state equations gives ${e}. A shortcut: add 2^k for every k where the first k letters of ${pat} equal its last k letters: ${terms.join(" + ")} = ${e}.`,
+        sim: r => { let s = "", n = 0; while (!s.endsWith(pat)) { s += r() < .5 ? "H" : "T"; n++; if (s.length > 8) s = s.slice(-8); } return n; } };
+  } },
+  { topic: "Waiting times", id: "k-successes", make(rng) {
+      const n = pick(rng, [2, 4, 6]), k = rint(rng, 2, 5);
+      const what = n === 2 ? "flip a fair coin until you've seen" : `roll a fair ${n}-sided die until you've rolled a 1`;
+      return { q: `You ${what} ${n === 2 ? k + " heads in total" : k + " times in total"}. What is the expected number of ${n === 2 ? "flips" : "rolls"}?`,
+        ans: n * k, exact: String(n * k), tol: 0.01,
+        hint: "Split it into separate waits, one for each success. Each wait is geometric.",
+        sol: `Each success takes ${n} tries on average (geometric with p = 1/${n}). ${k} successes: ${k} × ${n} = ${n * k}.`,
+        sim: r => { let t = 0, s = 0; while (s < k) { t++; if (Math.floor(r() * n) === 0) s++; } return t; } };
+  } },
+  { topic: "Waiting times", id: "poisson-none", make(rng) {
+      const [lam, t] = pick(rng, [[2, 30], [3, 20], [4, 15], [6, 10], [1, 60], [2, 60], [3, 40], [6, 20]]);
+      const mu = lam * t / 60;
+      return { q: `Trades arrive at random at an average rate of ${lam} per minute. What is the probability of no trades in the next ${t} seconds?`,
+        ans: Math.exp(-mu), exact: `e^(−${mu}) ≈ ${dec(Math.exp(-mu), 4)}`, tol: 0.003,
+        hint: "Random arrivals at a steady rate: Poisson. What's the expected count in the window?",
+        sol: `Expected trades in ${t} seconds: ${lam} × ${t}/60 = ${mu}. P(none) = e^(−${mu}) ≈ ${dec(Math.exp(-mu), 4)}.`,
+        sim: r => (-Math.log(1 - r()) / lam * 60 > t ? 1 : 0) };
+  } },
+  // ---------------- Random walks ----------------
+  { topic: "Random walks", id: "fair-ruin", make(rng) {
+      const b = rint(rng, 4, 10), a = rint(rng, 1, b - 1), askTime = rng() < .5;
+      return askTime ? {
+        q: `You start with $${a} and bet $1 on fair coin flips until you reach $${b} or go broke. How many flips does it take on average?`,
+        ans: a * (b - a), exact: String(a * (b - a)), tol: 0.01,
+        hint: "For a fair walk between 0 and N starting at k, the expected time is k(N − k).",
+        sol: `Expected duration = ${a} × (${b} − ${a}) = ${a * (b - a)}.`,
+        sim: r => { let x = a, t = 0; while (x > 0 && x < b) { x += r() < .5 ? 1 : -1; t++; } return t; } } : {
+        q: `You start with $${a} and bet $1 on fair coin flips until you reach $${b} or go broke. What is the probability you reach $${b}?`,
+        ans: a / b, exact: frac(a, b), tol: PROB_TOL,
+        hint: "A fair game keeps your expected wealth constant.",
+        sol: `Expected wealth stays $${a}. At the end you have $${b} with probability p, else $0. So ${b}p = ${a}, p = ${frac(a, b)}.`,
+        sim: r => { let x = a; while (x > 0 && x < b) x += r() < .5 ? 1 : -1; return x === b ? 1 : 0; } };
+  } },
+  { topic: "Random walks", id: "biased-ruin", make(rng) {
+      const [pn, pd] = pick(rng, [[3, 5], [2, 3], [3, 4]]), qn = pd - pn;   // r = q/p = qn/pn
+      const b = rint(rng, 3, 5), a = rint(rng, 1, b - 1);
+      // P = (1 - r^a) / (1 - r^b), r = qn/pn  ->  (pn^b - qn^a pn^(b-a)) / (pn^b - qn^b)
+      const num = pn ** b - qn ** a * pn ** (b - a), den = pn ** b - qn ** b;
+      return { q: `You start with $${a} and bet $1 at a time on a game you win with probability ${pn}/${pd}, until you reach $${b} or go broke. What is the probability you reach $${b}?`,
+        ans: num / den, exact: frac(num, den), tol: PROB_TOL,
+        hint: "Let r = (lose prob)/(win prob). The chance of reaching N from k is (1 − r^k)/(1 − r^N).",
+        sol: `r = ${qn}/${pn}. P = (1 − r^${a})/(1 − r^${b}) = ${frac(num, den)} ≈ ${dec(num / den, 3)}.`,
+        sim: r => { let x = a; while (x > 0 && x < b) x += r() < pn / pd ? 1 : -1; return x === b ? 1 : 0; } };
+  } },
+  // ---------------- Continuous ----------------
+  { topic: "Continuous", id: "close-uniforms", make(rng) {
+      const d = pick(rng, [2, 3, 4, 5, 6, 10]);
+      return { q: `Two numbers are chosen independently and uniformly from [0, 1]. What is the probability they are within 1/${d} of each other?`,
+        ans: 1 - (1 - 1 / d) ** 2, exact: frac(d * d - (d - 1) ** 2, d * d), tol: PROB_TOL,
+        hint: "Draw the unit square. Where are the two numbers far apart?",
+        sol: `They're far apart in two corner triangles with legs ${d - 1}/${d}, total area (${d - 1}/${d})². So 1 − (${d - 1}/${d})² = ${frac(d * d - (d - 1) ** 2, d * d)}.`,
+        sim: r => (Math.abs(r() - r()) < 1 / d ? 1 : 0) };
+  } },
+  { topic: "Continuous", id: "max-uniforms", make(rng) {
+      const n = rint(rng, 2, 6), which = rng() < .5 ? "largest" : "smallest";
+      const a = which === "largest" ? n : 1;
+      return { q: `${n} numbers are chosen independently and uniformly from [0, 1]. What is the expected value of the ${which}?`,
+        ans: a / (n + 1), exact: frac(a, n + 1), tol: 0.005,
+        hint: `${n} random points split [0, 1] into ${n + 1} pieces, and each piece has the same expected length.`,
+        sol: `Each of the ${n + 1} pieces has expected length 1/${n + 1}. The ${which} point sits ${which === "largest" ? n + " pieces" : "1 piece"} in: ${frac(a, n + 1)}.`,
+        sim: r => { const xs = Array.from({ length: n }, () => r()); return which === "largest" ? Math.max(...xs) : Math.min(...xs); } };
+  } },
+  // ---------------- Mental math ----------------
+  { topic: "Mental math", id: "mult", make(rng) {
+      const a = rint(rng, 12, 99), b = rint(rng, 12, 99);
+      return { q: `${a} × ${b} = ?`, ans: a * b, exact: String(a * b), tol: 0.01,
+        hint: "Round one number to a multiple of 10 and correct, e.g. 47 × 23 = 47 × 20 + 47 × 3.",
+        sol: `${a} × ${b} = ${a} × ${Math.floor(b / 10) * 10} + ${a} × ${b % 10} = ${a * Math.floor(b / 10) * 10} + ${a * (b % 10)} = ${a * b}.` };
+  } },
+  { topic: "Mental math", id: "percent", make(rng) {
+      const p = pick(rng, [5, 12.5, 15, 20, 25, 35, 40, 45, 60, 75, 85]), x = rint(rng, 4, 40) * 20;
+      return { q: `What is ${p}% of ${x}?`, ans: p * x / 100, exact: dec(p * x / 100, 2), tol: 0.01,
+        hint: "Break it into easy pieces: 10%, 5%, 1%, or use a fraction (12.5% = 1/8).",
+        sol: `${p}% of ${x} = ${x} × ${p}/100 = ${dec(p * x / 100, 2)}.` };
+  } },
+  { topic: "Mental math", id: "frac-dec", make(rng) {
+      const [n, d] = pick(rng, [[1, 8], [3, 8], [5, 8], [7, 8], [1, 16], [3, 16], [5, 6], [1, 7], [2, 7], [3, 7], [4, 9], [5, 12], [7, 12], [11, 16], [1, 12]]);
+      return { q: `Write ${n}/${d} as a decimal (3 decimal places).`, ans: n / d, exact: dec(n / d, 3), tol: 0.0006,
+        hint: "Know the eighths and sevenths cold: 1/8 = 0.125, 1/7 ≈ 0.142857.",
+        sol: `${n}/${d} ≈ ${dec(n / d, 4)}.` };
+  } },
+];
+const TOPICS = [...new Set(GENERATORS.map(g => g.topic))];
+
+// Parse an answer: "3/8", "0.375", "37.5%", "1 / 3", "-2", "6"
+function parseAnswer(s) {
+  if (s == null) return NaN;
+  s = String(s).trim().replace(/,/g, "").replace(/\s+/g, "").replace(/−/g, "-");
+  if (!s) return NaN;
+  let pct = false;
+  if (s.endsWith("%")) { pct = true; s = s.slice(0, -1); }
+  let v;
+  const m = s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);
+  if (m) v = parseFloat(m[1]) / parseFloat(m[2]);
+  else if (/^-?\d*\.?\d+(e-?\d+)?$/i.test(s)) v = parseFloat(s);
+  else return NaN;
+  return pct ? v / 100 : v;
+}
+function isCorrect(p, input) {
+  const v = parseAnswer(input);
+  if (!isFinite(v)) return false;
+  return Math.abs(v - p.ans) <= p.tol + 1e-12;
+}
+// GEN-END
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const rng = Math.random;
+  // ---------- storage (optional; works without it) ----------
+  const KEY = "qn-trainer-v1";
+  let store = { topics: {}, best: 0, total: 0, correct: 0 };
+  try { const s = localStorage.getItem(KEY); if (s) store = Object.assign(store, JSON.parse(s)); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+  function record(topic, ok) {
+    const t = store.topics[topic] || (store.topics[topic] = { n: 0, c: 0, recent: [] });
+    t.n++; if (ok) t.c++; t.recent = (t.recent.concat(ok ? 1 : 0)).slice(-10);
+    store.total++; if (ok) store.correct++; save();
+  }
+  // ---------- choosing what comes next ----------
+  let enabled = new Set(TOPICS);
+  const reviewQ = [];        // {p, due, kind}  kind: "miss" (until right) or "lock" (one more look later)
+  let served = 0;
+  function topicWeight(t) {
+    const r = (store.topics[t] || {}).recent || [];
+    const miss = r.length ? 1 - r.reduce((a, b) => a + b, 0) / r.length : 0.5;
+    return 0.6 + 2 * miss;   // weaker topics come up more often
+  }
+  function fresh(topics) {
+    const ts = [...topics];
+    const w = ts.map(topicWeight), sum = w.reduce((a, b) => a + b, 0);
+    let x = rng() * sum, t = ts[ts.length - 1];
+    for (let i = 0; i < ts.length; i++) { x -= w[i]; if (x <= 0) { t = ts[i]; break; } }
+    const g = GENERATORS.filter(g => g.topic === t);
+    const gen = g[Math.floor(rng() * g.length)];
+    const p = gen.make(rng); p.topic = gen.topic; p.id = gen.id; return p;
+  }
+  function nextPractice() {
+    served++;
+    const i = reviewQ.findIndex(r => r.due <= served && enabled.has(r.p.topic));
+    if (i >= 0) { const r = reviewQ.splice(i, 1)[0]; r.p.kind = r.kind; return r.p; }
+    const p = fresh(enabled); p.kind = "new"; return p;
+  }
+  // ---------- practice ----------
+  let cur = null, answered = false, sess = { n: 0, c: 0 }, streak = 0;
+  function renderChips() {
+    $("chips").innerHTML = "";
+    TOPICS.forEach(t => {
+      const b = document.createElement("button"); b.className = "chip" + (enabled.has(t) ? " on" : ""); b.textContent = t;
+      b.onclick = () => { if (enabled.has(t) && enabled.size === 1) return; enabled.has(t) ? enabled.delete(t) : enabled.add(t); renderChips(); };
+      $("chips").appendChild(b);
+    });
+  }
+  function showPractice() {
+    cur = nextPractice(); answered = false;
+    $("p-topic").textContent = cur.topic;
+    $("p-tag").textContent = cur.kind === "miss" ? "Review · missed earlier" : cur.kind === "lock" ? "Review · lock it in" : "";
+    $("p-q").textContent = cur.q;
+    $("p-in").value = ""; $("p-in").disabled = false; $("p-in").focus();
+    $("p-verdict").textContent = ""; $("p-verdict").className = "verdict";
+    $("p-hint-box").classList.add("hide"); $("p-sol-box").classList.add("hide");
+    $("p-hint-box").querySelector("span").textContent = cur.hint;
+    $("p-sol-box").querySelector("span").textContent = cur.sol + "  Answer: " + cur.exact + ".";
+    $("p-check").classList.remove("hide"); $("p-next").classList.add("hide");
+  }
+  function checkPractice() {
+    if (answered) return showPractice();
+    const v = $("p-in").value; if (!v.trim()) return;
+    if (!isFinite(parseAnswer(v))) { $("p-verdict").textContent = "Enter a number, fraction or percent."; $("p-verdict").className = "verdict"; return; }
+    const ok = isCorrect(cur, v); answered = true;
+    record(cur.topic, ok); sess.n++; if (ok) sess.c++;
+    streak = ok ? streak + 1 : 0; store.best = Math.max(store.best || 0, streak); save();
+    $("p-verdict").textContent = ok ? "Correct." : "Not quite.";
+    $("p-verdict").className = "verdict " + (ok ? "good" : "bad");
+    if (!ok) reviewQ.push({ p: cur, due: served + 3, kind: "miss" });            // comes back soon
+    else if (cur.kind === "miss") reviewQ.push({ p: cur, due: served + 10, kind: "lock" }); // and once more later
+    $("p-in").disabled = true;
+    $("p-check").classList.add("hide"); $("p-next").classList.remove("hide");
+    $("p-session").textContent = `This session: ${sess.c} / ${sess.n}`;
+    $("p-streak").textContent = `Streak ${streak}`;
+  }
+  $("p-check").onclick = checkPractice;
+  $("p-next").onclick = showPractice;
+  $("p-in").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); checkPractice(); } });
+  // after an answer, Enter anywhere moves on (the input is locked then)
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || !answered || $("practice").classList.contains("hide")) return;
+    e.preventDefault(); showPractice();
+  });
+  $("p-hint").onclick = () => $("p-hint-box").classList.remove("hide");
+  $("p-sol").onclick = () => $("p-sol-box").classList.remove("hide");
+  $("p-skip").onclick = () => { if (!answered) reviewQ.push({ p: cur, due: served + 6, kind: "miss" }); showPractice(); };
+
+  // ---------- mock interview ----------
+  let mock = null, tick = null;
+  function startMock() {
+    const pool = TOPICS.filter(t => t !== "Mental math");
+    const qs = [];
+    for (let i = 0; i < 10; i++) qs.push(fresh(i < 2 ? ["Mental math"] : [pool[(i - 2) % pool.length]]));
+    mock = { qs: qs.sort(() => rng() - .5), i: 0, ans: [], end: Date.now() + 20 * 60 * 1000, start: Date.now() };
+    $("m-start").classList.add("hide"); $("m-done").classList.add("hide"); $("m-run").classList.remove("hide");
+    showMock(); clearInterval(tick); tick = setInterval(timer, 250); timer();
+  }
+  function timer() {
+    const left = Math.max(0, mock.end - Date.now()), m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+    $("m-timer").textContent = `${m}:${String(s).padStart(2, "0")}`;
+    if (left <= 0) finishMock();
+  }
+  function showMock() {
+    const p = mock.qs[mock.i];
+    $("m-count").textContent = `Question ${mock.i + 1} of 10 · ${p.topic}`;
+    $("m-q").textContent = p.q; $("m-in").value = ""; $("m-in").focus();
+  }
+  function submitMock(pass) {
+    const v = pass ? "" : $("m-in").value;
+    if (!pass && !v.trim()) return;
+    mock.ans.push(v); mock.i++;
+    if (mock.i >= 10) finishMock(); else showMock();
+  }
+  function finishMock() {
+    clearInterval(tick);
+    while (mock.ans.length < 10) mock.ans.push("");
+    let score = 0, rows = "<tr><th>#</th><th>Topic</th><th>Yours</th><th>Answer</th><th class='r'></th></tr>";
+    mock.qs.forEach((p, i) => {
+      const ok = mock.ans[i] !== "" && isCorrect(p, mock.ans[i]); if (ok) score++;
+      record(p.topic, ok); if (!ok) reviewQ.push({ p, due: served + 2, kind: "miss" });
+      const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+      rows += `<tr><td>${i + 1}</td><td>${p.topic}<details><summary>Question and solution</summary>${esc(p.q)}<br><br>${esc(p.sol)}</details></td><td>${esc(mock.ans[i] || "—")}</td><td>${esc(p.exact)}</td><td class='r'>${ok ? "✓" : "✗"}</td></tr>`;
+    });
+    const used = Math.round((Math.min(Date.now(), mock.end) - mock.start) / 1000);
+    $("m-score").textContent = `${score} / 10`;
+    $("m-time").textContent = `${Math.floor(used / 60)}m ${used % 60}s`;
+    $("m-comment").textContent = score >= 8 ? "Interview-ready on this set. Try another to confirm it wasn't luck." :
+      score >= 5 ? "Solid base. Your misses are now in Practice; clear them, then come back." :
+      "Early days. Practice mode will keep serving your missed topics until they stick.";
+    $("m-table").innerHTML = rows;
+    $("m-run").classList.add("hide"); $("m-done").classList.remove("hide");
+  }
+  $("m-go").onclick = startMock; $("m-again").onclick = startMock;
+  $("m-submit").onclick = () => submitMock(false);
+  $("m-in").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); submitMock(false); } });
+  $("m-pass").onclick = () => submitMock(true);
+  $("m-end").onclick = finishMock;
+
+  // ---------- progress ----------
+  function renderProgress() {
+    let rows = "<tr><th>Topic</th><th class='r'>Answered</th><th class='r'>Accuracy</th></tr>";
+    TOPICS.forEach(t => {
+      const s = store.topics[t] || { n: 0, c: 0 }, pct = s.n ? Math.round(100 * s.c / s.n) : 0;
+      rows += `<tr><td>${t}<div class="bar"><i style="width:${pct}%"></i></div></td><td class='r'>${s.n}</td><td class='r'>${s.n ? pct + "%" : "—"}</td></tr>`;
+    });
+    $("g-table").innerHTML = rows;
+    $("g-total").textContent = `${store.total} answered · best streak ${store.best || 0}`;
+    const weak = TOPICS.filter(t => (store.topics[t] || {}).n >= 3).sort((a, b) => topicWeight(b) - topicWeight(a))[0];
+    $("g-note").textContent = weak ? `Practice leans toward your weakest topic right now: ${weak}.` : "Answer a few problems in each topic to see where you stand.";
+  }
+  $("g-reset").onclick = () => { if (!confirmReset()) return; store = { topics: {}, best: 0, total: 0, correct: 0 }; save(); renderProgress(); };
+  let resetArmed = false;
+  function confirmReset() { if (resetArmed) { resetArmed = false; $("g-reset").textContent = "Reset progress"; return true; } resetArmed = true; $("g-reset").textContent = "Click again to confirm"; setTimeout(() => { resetArmed = false; $("g-reset").textContent = "Reset progress"; }, 3000); return false; }
+
+  // ---------- tabs ----------
+  document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+    ["practice", "mock", "progress"].forEach(id => $(id).classList.toggle("hide", id !== b.dataset.tab));
+    if (b.dataset.tab === "progress") renderProgress();
+    if (b.dataset.tab === "practice") $("p-in").focus();
+  });
+  renderChips(); showPractice();
+})();
+</script>
+</body>
+</html>
