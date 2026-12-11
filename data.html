@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Matched-market data feed: Kalshi and Polymarket US | Rule Watch</title>
-<meta name="description" content="A daily file of every market listed on both Kalshi and Polymarket US, with prices, the cheaper side and rules checks.">
+<meta name="description" content="A daily file of every market listed on both Kalshi and Polymarket US, with links, rules checks and settlements.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,42 +61,43 @@ td.bad{color:var(--brick);font-weight:700}
 <body>
 <main>
 <div class="band" style="padding-bottom:0">
-  <div class="top"><a class="mark" href="index.html">Rule<span>Watch</span></a><nav><a href="index.html">Rule differences</a><a href="prices.html">Best price</a><a href="data.html" aria-current="page">Data feed</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdkem5dALY2sJn4FqrKgf5GaR_7Bx8M0o1pMX1_Jzmz-Gk-7A/viewform" rel="noopener">Join the list</a></nav></div>
+  <div class="top"><a class="mark" href="index.html">Rule<span>Watch</span></a><nav><a href="index.html">Rule differences</a><a href="prices.html">Matched markets</a><a href="data.html" aria-current="page">Data feed</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdkem5dALY2sJn4FqrKgf5GaR_7Bx8M0o1pMX1_Jzmz-Gk-7A/viewform" rel="noopener">Join the list</a></nav></div>
 </div>
 <div class="band" style="padding-top:0">
   <h1>Every market listed on both Kalshi and Polymarket US, in one file.</h1>
-  <p class="lede">The two platforms name, split and word the same bets differently, so matching them by hand is slow. This feed does it for you: each matched pair with live order-book prices, sizes, the cheaper side after fees, a rules check and how each side settled.</p>
-  <p class="meta">Built December 11, 2026 at 00:43 UTC. Most common categories: crypto (103), golf (54), temperature (38), elections (18), gas prices (17), Supreme Court (17).</p>
+  <p class="lede">The two platforms name, split and word the same bets differently, so matching them by hand is slow. This feed does it for you: each matched pair with both platforms' ids and links, a rules check and how each side settled. Kalshi prices are paused while we confirm data licensing.</p>
+  <p class="meta">Built December 11, 2026 at 01:14 UTC. Most common categories: crypto (103), golf (54), temperature (38), elections (18), gas prices (17), Supreme Court (17).</p>
   <div class="stats">
     <div><b>275</b><span>matched markets</span></div>
-    <div><b>62</b><span>with prices on both</span></div>
+    <div><b>121</b><span>settled so far</span></div>
     <div><b>46</b><span>rules-checked</span></div>
-    <div><b>30</b><span>columns per market</span></div>
+    <div><b>22</b><span>columns per market</span></div>
   </div>
 </div>
 <div class="band">
   <h2 class="sec">Free sample</h2>
-  <p class="secsub">A few rows from the latest file, with six of the 30 columns. The full feed is a CSV and a JSON file, updated daily.</p>
-  <div class="sheet tablewrap"><table><thead><tr><th>Event</th><th>Outcome</th><th class=num>Kalshi YES ask</th><th class=num>Polymarket YES ask</th><th>Cheaper for YES</th><th>Rules check</th></tr></thead><tbody><tr><td>Where will it rain on Dec 10?</td><td>San Francisco</td><td class="num">24¢</td><td class="num">24¢</td><td>Polymarket US by 0.2¢</td><td class="ok">Same except edge cases</td></tr><tr><td>US Gas Prices on December 11th</td><td>Above 3.4500</td><td class="num">24¢</td><td class="num">26¢</td><td>Kalshi by 1.9¢</td><td class="">Not checked yet</td></tr><tr><td>Mauritius Open Winner</td><td>Calum Hill</td><td class="num">0¢</td><td class="num">1¢</td><td>Kalshi by 0.6¢</td><td class="">Not checked yet</td></tr></tbody></table></div>
+  <p class="secsub">A few rows from the latest file, with 3 of the 22 columns. The full feed is a CSV and a JSON file, updated daily.</p>
+  <div class="sheet tablewrap"><table><thead><tr><th>Event</th><th>Outcome</th><th>Rules check</th></tr></thead><tbody><tr><td>Where will it rain on Dec 10?</td><td>Philadelphia</td><td class="ok">Same except edge cases</td></tr><tr><td>US Gas Prices on December 11th</td><td>Above 3.4550</td><td class="">Not checked yet</td></tr><tr><td>Mauritius Open Winner</td><td>Calum Hill</td><td class="">Not checked yet</td></tr></tbody></table></div>
 </div>
 <div class="band">
   <h2 class="sec">Who it's for</h2>
   <div class="uses">
-    <div><h3>Traders on both platforms</h3><p>See at a glance where each market is cheaper and whether the rules really match.</p></div>
+    <div><h3>Traders on both platforms</h3><p>See at a glance which markets match and whether their rules really do.</p></div>
     <div><h3>Bot and model builders</h3><p>Skip building your own market matcher. Load one file with both platforms' ids side by side.</p></div>
-    <div><h3>Researchers and writers</h3><p>Compare how the two markets price the same event, and when they settle differently.</p></div>
+    <div><h3>Researchers and writers</h3><p>See which matched markets settle differently, and why.</p></div>
   </div>
 </div>
 <div class="band">
   <h2 class="sec">What's in each row</h2>
-  <ul class="cols"><li><code>event</code><span>Event name (Polymarket US wording)</span></li><li><code>event_date</code><span>When the event settles (UTC)</span></li><li><code>kalshi_ticker</code><span>Kalshi market ticker</span></li><li><code>kalshi_outcome</code><span>The outcome as Kalshi names it</span></li><li><code>kalshi_url</code><span>Link to the market&#x27;s series on Kalshi</span></li><li><code>poly_slug</code><span>Polymarket US market id</span></li><li><code>poly_outcome</code><span>The outcome as Polymarket US names it</span></li><li><code>poly_url</code><span>Link to the event on Polymarket US</span></li><li><code>status</code><span>priced, or why it isn&#x27;t (closed, no orders on one side)</span></li><li><code>liquidity</code><span>ok, or thin if a side has a spread over 10 cents</span></li><li><code>kalshi_yes_bid</code><span>Best YES bid on Kalshi (dollars)</span></li><li><code>kalshi_yes_ask</code><span>Best YES ask on Kalshi (dollars)</span></li><li><code>kalshi_bid_size</code><span>Contracts at Kalshi&#x27;s best YES bid</span></li><li><code>kalshi_ask_size</code><span>Contracts at Kalshi&#x27;s best YES ask</span></li><li><code>poly_yes_bid</code><span>Best YES bid on Polymarket US (dollars)</span></li><li><code>poly_yes_ask</code><span>Best YES ask on Polymarket US (dollars)</span></li><li><code>poly_bid_size</code><span>Contracts at Polymarket US&#x27;s best YES bid</span></li><li><code>poly_ask_size</code><span>Contracts at Polymarket US&#x27;s best YES ask</span></li><li><code>cheaper_yes</code><span>Cheaper platform to buy YES after estimated fees (blank if not comparable)</span></li><li><code>yes_saving_cents</code><span>How much cheaper, in cents per contract</span></li><li><code>cheaper_no</code><span>Cheaper platform to buy NO after estimated fees (blank if not comparable)</span></li><li><code>no_saving_cents</code><span>How much cheaper, in cents per contract</span></li><li><code>rules_verdict</code><span>Rules check: LIKELY_EQUIVALENT, EQUIVALENT_EXCEPT_EDGE_CASES, RISKY or NOT_COMPARABLE</span></li><li><code>rules_high</code><span>Number of high-severity rule differences found</span></li><li><code>rules_medium</code><span>Number of medium-severity rule differences found</span></li><li><code>rules_note</code><span>Reviewer&#x27;s note on the main difference, if any</span></li><li><code>kalshi_settled</code><span>How Kalshi settled: 1 (YES), 0 (NO), void, or blank if not yet</span></li><li><code>poly_settled</code><span>How Polymarket US settled: 1, 0, 0.5, or blank if not yet</span></li><li><code>settled_same</code><span>yes, NO (settled differently), or blank</span></li><li><code>updated_utc</code><span>When these prices were taken</span></li></ul>
+  <ul class="cols"><li><code>event</code><span>Event name (Polymarket US wording)</span></li><li><code>event_date</code><span>When the event settles (UTC)</span></li><li><code>kalshi_ticker</code><span>Kalshi market ticker</span></li><li><code>kalshi_outcome</code><span>The outcome as Kalshi names it</span></li><li><code>kalshi_url</code><span>Link to the market&#x27;s series on Kalshi</span></li><li><code>poly_slug</code><span>Polymarket US market id</span></li><li><code>poly_outcome</code><span>The outcome as Polymarket US names it</span></li><li><code>poly_url</code><span>Link to the event on Polymarket US</span></li><li><code>status</code><span>priced, or why it isn&#x27;t (closed, no orders on one side)</span></li><li><code>liquidity</code><span>ok, or thin if a side has a spread over 10 cents</span></li><li><code>poly_yes_bid</code><span>Best YES bid on Polymarket US (dollars)</span></li><li><code>poly_yes_ask</code><span>Best YES ask on Polymarket US (dollars)</span></li><li><code>poly_bid_size</code><span>Contracts at Polymarket US&#x27;s best YES bid</span></li><li><code>poly_ask_size</code><span>Contracts at Polymarket US&#x27;s best YES ask</span></li><li><code>rules_verdict</code><span>Rules check: LIKELY_EQUIVALENT, EQUIVALENT_EXCEPT_EDGE_CASES, RISKY or NOT_COMPARABLE</span></li><li><code>rules_high</code><span>Number of high-severity rule differences found</span></li><li><code>rules_medium</code><span>Number of medium-severity rule differences found</span></li><li><code>rules_note</code><span>Reviewer&#x27;s note on the main difference, if any</span></li><li><code>kalshi_settled</code><span>How Kalshi settled: 1 (YES), 0 (NO), void, or blank if not yet</span></li><li><code>poly_settled</code><span>How Polymarket US settled: 1, 0, 0.5, or blank if not yet</span></li><li><code>settled_same</code><span>yes, NO (settled differently), or blank</span></li><li><code>updated_utc</code><span>When these prices were taken</span></li></ul>
 </div>
 <div class="band">
   <div class="end"><h2>Want the full feed?</h2><a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSdkem5dALY2sJn4FqrKgf5GaR_7Bx8M0o1pMX1_Jzmz-Gk-7A/viewform" rel="noopener">Ask for access</a></div>
 </div>
 <footer class="band">
   <p>Rule Watch is an independent project by a quantitative finance student. Not affiliated with Kalshi or Polymarket. Not financial advice.</p>
-  <p>Prices are snapshots and fees are estimates. Rules checks can be wrong: read both platforms&#x27; rules before trading.</p>
+  <p>Also by me: a free <a href="https://github.com/DylanTheCook/prediction-market-simulator">prediction-market simulator</a>, and the <a href="https://dylancook8.gumroad.com/l/research-kit">Prediction Market Research Kit</a> for testing strategy ideas with real spreads, fees and holdouts.</p>
+  <p>Rules checks can be wrong: read both platforms&#x27; rules before trading.</p>
 </footer>
 </main>
 
