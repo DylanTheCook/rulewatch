@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little League Pitch Count Rest Calculator (2026 Rules): Days of Rest and Next Pitch Date</title>
+<meta name="description" content="Free pitch count calculator for youth baseball coaches. Enter league age, date and pitches to get required calendar days of rest and the date each pitcher can pitch again, using Little League regular-season rules.">
+<link rel="canonical" href="https://dylanthecook.github.io/rulewatch/pitch-count-rest-calculator/"><meta property="og:title" content="Little League Pitch Count Rest Calculator"><meta property="og:url" content="https://dylanthecook.github.io/rulewatch/pitch-count-rest-calculator/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Little League Pitch Count Rest Calculator", "url": "https://dylanthecook.github.io/rulewatch/pitch-count-rest-calculator/", "applicationCategory": "SportsApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many days of rest does a Little League pitcher need?", "acceptedAnswer": {"@type": "Answer", "text": "For league age 14 and under: 1\u201320 pitches needs no rest, 21\u201335 needs 1 calendar day, 36\u201350 needs 2, 51\u201365 needs 3, and 66 or more needs 4. For league age 15\u201316 the tiers are 1\u201330, 31\u201345, 46\u201360, 61\u201375 and 76 or more."}}, {"@type": "Question", "name": "What is the daily pitch limit by age?", "acceptedAnswer": {"@type": "Answer", "text": "Little League's regular-season limits are 50 pitches a day for league age 7\u20138, 75 for 9\u201310, 85 for 11\u201312 and 95 for 13\u201316."}}, {"@type": "Question", "name": "How do calendar days of rest work?", "acceptedAnswer": {"@type": "Answer", "text": "Days of rest are full calendar days between appearances. A pitcher who throws 66 pitches on Monday needs 4 days of rest (Tuesday through Friday) and can pitch again on Saturday."}}, {"@type": "Question", "name": "What happens if a pitcher hits the limit mid-batter?", "acceptedAnswer": {"@type": "Answer", "text": "Under Little League's threshold exception, a pitcher who reaches a limit while facing a batter may finish that batter. That exception can also change which rest tier applies, so if a pitcher crossed a threshold during their last batter, check Regulation VI(d) in your rulebook before using the result."}}]}]</script><style>
+:root{--dark:#1F4E5F;--acc:#E07A5F;--cream:#F4F1DE;--green:#81B29A;--ink:#20313a;--muted:#5d6b72;--line:#d9dfe2;--in:#FFF8E1}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{color:var(--dark)}header{background:var(--dark);color:#fff;padding:34px 20px 70px}.wrap{max-width:1080px;margin:0 auto}
+.kicker{display:inline-block;background:var(--acc);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:14px 0 10px}header p{color:#d9e7ec;max-width:680px;margin:0;font-size:17px}
+main{margin-top:-46px;padding:0 20px 60px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}.grid>*{min-width:0}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(31,78,95,.12);padding:24px 26px}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--dark)}.card .hint{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:18px 0 6px}
+.f{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef1f2}
+.f label{font-size:14.5px;font-weight:500}.f small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.box{display:flex;align-items:center;background:var(--in);border:1.5px solid #ecdcae;border-radius:10px;padding:0 10px}
+.box span{color:var(--muted);font-size:13px}.box input,.box select{border:0;background:transparent;width:100%;padding:9px 4px;font:inherit;font-size:15px;text-align:right;color:var(--ink);outline:none}
+.box select{text-align:left}.f:has(select){grid-template-columns:1fr 230px}@media(max-width:480px){.f:has(select){grid-template-columns:1fr}}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 16px}
+.k{background:var(--cream);border-radius:14px;padding:12px 14px}.k b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.k em{font-style:normal;font-size:26px;font-weight:700;color:var(--dark)}.k.main{background:var(--dark)}.k.main b{color:#bcd6df}.k.main em{color:#fff}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef1f2;font-size:14.5px}.row span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.row.t{border-top:2px solid var(--dark);border-bottom:0;font-weight:700}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+.prod{display:block;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:10px;text-decoration:none;color:var(--ink)}.prod:hover{border-color:var(--acc)}
+.prod b{display:block;color:var(--dark);font-size:14.5px}.prod span{font-size:12.5px;color:var(--muted)}.prod em{float:right;font-style:normal;font-weight:700;color:var(--acc)}
+article{margin-top:22px}article h2{color:var(--dark);font-size:22px;margin:26px 0 6px}article h3{color:var(--dark);font-size:17px;margin:18px 0 4px}article p,article li{font-size:15.5px;color:#33454e}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 20px 40px}
+
+table.t{width:100%;border-collapse:collapse;font-size:14px}table.t th{background:var(--dark);color:#fff;font-weight:600;padding:8px 6px;text-align:left;font-size:12.5px}
+table.t td{padding:6px;border-bottom:1px solid #eef1f2;vertical-align:middle}.t input,.t select{width:100%;border:1.5px solid #ecdcae;background:var(--in);border-radius:8px;padding:7px 6px;font:inherit;font-size:14px}
+.t .out{font-weight:600;white-space:nowrap}.ok{color:#2f7d5b}.warn{color:#b5541c}
+.scroll{overflow-x:auto}.cta{display:block;background:var(--acc);color:#fff;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;padding:13px;margin-top:12px}
+.cta small{display:block;font-weight:500;opacity:.9}
+.ref td,.ref th{text-align:center}
+</style></head><body>
+<header><div class="wrap"><span class="kicker">Free tool for youth baseball coaches</span><h1>Pitch Count Rest Calculator</h1>
+<p>Enter each pitcher's league age, the date they pitched and their pitch count. See the calendar days of rest they need and the first date they can pitch again.</p></div></header>
+<main><div class="wrap">
+<section class="card"><h2>Your pitchers</h2><p class="hint">Uses Little League regular-season baseball rules (Regulation VI). Nothing is saved or sent anywhere.</p>
+<div class="scroll"><table class="t"><thead><tr><th style="min-width:120px">Pitcher</th><th style="min-width:80px">League age</th><th style="min-width:140px">Date pitched</th><th style="min-width:80px">Pitches</th><th>Rest needed</th><th style="min-width:150px">Can pitch again</th></tr></thead>
+<tbody><tr><td><input id="n1" placeholder="Pitcher 1" aria-label="Pitcher 1 name"></td>
+<td><select id="a1" aria-label="League age"><option value="7">7–8</option><option value="9">9–10</option><option value="11" selected>11–12</option><option value="13">13–14</option><option value="15">15–16</option></select></td>
+<td><input id="d1" type="date" aria-label="Date pitched"></td>
+<td><input id="p1" type="number" min="0" inputmode="numeric" aria-label="Pitches" placeholder="0"></td>
+<td class="out" id="r1">–</td><td class="out" id="e1">–</td></tr><tr><td><input id="n2" placeholder="Pitcher 2" aria-label="Pitcher 2 name"></td>
+<td><select id="a2" aria-label="League age"><option value="7">7–8</option><option value="9">9–10</option><option value="11" selected>11–12</option><option value="13">13–14</option><option value="15">15–16</option></select></td>
+<td><input id="d2" type="date" aria-label="Date pitched"></td>
+<td><input id="p2" type="number" min="0" inputmode="numeric" aria-label="Pitches" placeholder="0"></td>
+<td class="out" id="r2">–</td><td class="out" id="e2">–</td></tr><tr><td><input id="n3" placeholder="Pitcher 3" aria-label="Pitcher 3 name"></td>
+<td><select id="a3" aria-label="League age"><option value="7">7–8</option><option value="9">9–10</option><option value="11" selected>11–12</option><option value="13">13–14</option><option value="15">15–16</option></select></td>
+<td><input id="d3" type="date" aria-label="Date pitched"></td>
+<td><input id="p3" type="number" min="0" inputmode="numeric" aria-label="Pitches" placeholder="0"></td>
+<td class="out" id="r3">–</td><td class="out" id="e3">–</td></tr><tr><td><input id="n4" placeholder="Pitcher 4" aria-label="Pitcher 4 name"></td>
+<td><select id="a4" aria-label="League age"><option value="7">7–8</option><option value="9">9–10</option><option value="11" selected>11–12</option><option value="13">13–14</option><option value="15">15–16</option></select></td>
+<td><input id="d4" type="date" aria-label="Date pitched"></td>
+<td><input id="p4" type="number" min="0" inputmode="numeric" aria-label="Pitches" placeholder="0"></td>
+<td class="out" id="r4">–</td><td class="out" id="e4">–</td></tr><tr><td><input id="n5" placeholder="Pitcher 5" aria-label="Pitcher 5 name"></td>
+<td><select id="a5" aria-label="League age"><option value="7">7–8</option><option value="9">9–10</option><option value="11" selected>11–12</option><option value="13">13–14</option><option value="15">15–16</option></select></td>
+<td><input id="d5" type="date" aria-label="Date pitched"></td>
+<td><input id="p5" type="number" min="0" inputmode="numeric" aria-label="Pitches" placeholder="0"></td>
+<td class="out" id="r5">–</td><td class="out" id="e5">–</td></tr><tr><td><input id="n6" placeholder="Pitcher 6" aria-label="Pitcher 6 name"></td>
+<td><select id="a6" aria-label="League age"><option value="7">7–8</option><option value="9">9–10</option><option value="11" selected>11–12</option><option value="13">13–14</option><option value="15">15–16</option></select></td>
+<td><input id="d6" type="date" aria-label="Date pitched"></td>
+<td><input id="p6" type="number" min="0" inputmode="numeric" aria-label="Pitches" placeholder="0"></td>
+<td class="out" id="r6">–</td><td class="out" id="e6">–</td></tr></tbody></table></div>
+<p class="note">Enter the pitcher's final count. If they crossed a rest threshold during their last batter, Little League's threshold exception may change the rest needed. Check your own league's rulebook: travel ball, tournaments and other organizations often use different limits.</p></section>
+<div class="grid" style="margin-top:22px">
+<section class="card"><h2>Little League rest table</h2><p class="hint">Calendar days of rest required after pitching</p>
+<div class="scroll"><table class="t ref"><thead><tr><th>League age</th><th>Daily max</th><th>0 days</th><th>1 day</th><th>2 days</th><th>3 days</th><th>4 days</th></tr></thead><tbody>
+<tr><td>7–8</td><td>50</td><td>1–20</td><td>21–35</td><td>36–50</td><td>51–65</td><td>66+</td></tr>
+<tr><td>9–10</td><td>75</td><td>1–20</td><td>21–35</td><td>36–50</td><td>51–65</td><td>66+</td></tr>
+<tr><td>11–12</td><td>85</td><td>1–20</td><td>21–35</td><td>36–50</td><td>51–65</td><td>66+</td></tr>
+<tr><td>13–14</td><td>95</td><td>1–20</td><td>21–35</td><td>36–50</td><td>51–65</td><td>66+</td></tr>
+<tr><td>15–16</td><td>95</td><td>1–30</td><td>31–45</td><td>46–60</td><td>61–75</td><td>76+</td></tr>
+</tbody></table></div></section>
+<section class="card"><h2>Track the whole season</h2><p class="hint">This page checks one outing at a time. The spreadsheet keeps the log for you.</p>
+<div class="row"><span>Pitch count log with rest days and next pitch date</span><span>✓</span></div>
+<div class="row"><span>Warns about daily limits and 3 days in a row</span><span>✓</span></div>
+<div class="row"><span>Lineup planner with fair playing time checks</span><span>✓</span></div>
+<div class="row"><span>Printable dugout card for every game</span><span>✓</span></div>
+<div class="row"><span>Season stats: AVG, OBP, SLG, OPS</span><span>✓</span></div>
+<a class="cta" href="https://makermathstudioshop.etsy.com/listing/4638306943" target="_blank" rel="noopener">Youth Baseball Coach Spreadsheet · $11.99<small>Excel and Google Sheets · instant download</small></a></section>
+</div>
+<article class="card"><h2>How pitch count rest works</h2>
+<p>Little League ties a pitcher's required rest to how many pitches they threw that day. More pitches means more calendar days off before they can pitch again, and each league age has a daily maximum. This calculator applies the regular-season table above, then adds the rest days to the date pitched to give the first eligible date.</p>
+<h2>Common questions</h2><h3>How many days of rest does a Little League pitcher need?</h3><p>For league age 14 and under: 1–20 pitches needs no rest, 21–35 needs 1 calendar day, 36–50 needs 2, 51–65 needs 3, and 66 or more needs 4. For league age 15–16 the tiers are 1–30, 31–45, 46–60, 61–75 and 76 or more.</p><h3>What is the daily pitch limit by age?</h3><p>Little League's regular-season limits are 50 pitches a day for league age 7–8, 75 for 9–10, 85 for 11–12 and 95 for 13–16.</p><h3>How do calendar days of rest work?</h3><p>Days of rest are full calendar days between appearances. A pitcher who throws 66 pitches on Monday needs 4 days of rest (Tuesday through Friday) and can pitch again on Saturday.</p><h3>What happens if a pitcher hits the limit mid-batter?</h3><p>Under Little League's threshold exception, a pitcher who reaches a limit while facing a batter may finish that batter. That exception can also change which rest tier applies, so if a pitcher crossed a threshold during their last batter, check Regulation VI(d) in your rulebook before using the result.</p>
+<p class="note">Based on Little League Baseball regular-season Regulation VI as published on littleleague.org. A planning aid only: your league's official pitch count recorder and rulebook are the final word. Not affiliated with or endorsed by Little League International. Made by MakerMathStudio.</p></article>
+</div></main><footer>Free to use · <a href="https://dylanthecook.github.io/rulewatch/etsy-fee-calculator/">Etsy Fee Calculator</a></footer>
+<script>
+const MAX={7:50,9:75,11:85,13:95,15:95};
+const TIERS={7:[20,35,50,65],9:[20,35,50,65],11:[20,35,50,65],13:[20,35,50,65],15:[30,45,60,75]};
+function rest(age,p){const t=TIERS[age];for(let i=0;i<t.length;i++)if(p<=t[i])return i;return t.length;}
+function fmt(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});}
+function calc(){for(let i=1;i<=6;i++){const age=+document.getElementById('a'+i).value,p=parseInt(document.getElementById('p'+i).value),ds=document.getElementById('d'+i).value;
+const r=document.getElementById('r'+i),e=document.getElementById('e'+i);r.className=e.className='out';
+if(!(p>0)){r.textContent='–';e.textContent='–';continue;}
+const n=rest(age,p);r.textContent=n===0?'None':(n+(n===1?' day':' days'));
+let msg='';if(p>MAX[age]){msg=' · over the '+MAX[age]+' daily max';r.classList.add('warn');}
+if(!ds){e.textContent='Enter date'+msg;continue;}
+const d=new Date(ds+'T12:00:00');d.setDate(d.getDate()+n+1);e.textContent=fmt(d)+msg;e.classList.add(msg?'warn':'ok');}}
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));
+const today=new Date();const iso=new Date(today.getTime()-today.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+document.getElementById('d1').value=iso;document.getElementById('p1').value=66;calc();
+</script></body></html>
